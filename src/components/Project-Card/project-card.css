@@ -1,0 +1,85 @@
+.projectcard {
+  display: flex;
+  width: 100%;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid darkblue;
+  box-shadow: 2px 2px 0 darkblue;
+}
+
+.projectcard-img-container {
+  flex: 0 0 22.5rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.projectcard-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 672 / 635;
+  object-fit: cover;
+  border: 1px solid darkblue;
+}
+
+.projectcard-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.projectcard-info h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.projectcard-info h3 {
+  margin: 0 0 0.75rem;
+}
+
+.projectcard-info p {
+  margin: 0;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  background: aliceblue;
+  border: 1px solid #40576b;
+  color: #40576b;
+  font-size: 0.75rem;
+  box-shadow: none;
+}
+
+.projectcard-info > div:last-child {
+  margin-top: 0.75rem;
+}
+
+.projectcard-info > div:last-child a {
+  width: 100%;
+  text-decoration: none;
+}
+
+@media (max-width: 48rem) {
+  .projectcard {
+    flex-direction: column;
+  }
+
+  .projectcard-img-container {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}

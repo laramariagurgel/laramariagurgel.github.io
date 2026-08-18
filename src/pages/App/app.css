@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background: url('https://res.cloudinary.com/mwshocat/image/upload/v1786369394/bg.jpg') center / cover fixed;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: darkblue;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  color: darkblue;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin-bottom: 0.5rem;
+  color: #40576b;
+  font-size: 0.8rem;
+  font-weight: lighter;
+  line-height: 1.4;
+}
+
+p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.title {
+  position: absolute;
+  top: -1.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  display: inline-block;
+  width: fit-content;
+  padding: 0.375rem 1rem;
+  background: linear-gradient(180deg, #ffffff, lightblue);
+  border: 1px solid darkblue;
+  border-radius: 50%;
+  color: darkblue;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.appContainer {
+  width: 100%;
+  max-width: 56.25rem;
+  margin: 0 auto;
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  width: 100%;
+}
+
+.contentRow {
+  display: grid;
+  grid-template-columns: minmax(0, 69%) minmax(0, 28%);
+  align-items: stretch;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.contentRow > .card-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.contentRow > .card-wrapper .maincard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.contentRow > .card-wrapper .maincard main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.contentRow > .card-wrapper .maincard main h2,
+.contentRow > .card-wrapper .maincard main p {
+  margin-bottom: 0;
+}
+
+.contentRow > .card-wrapper .maincard > * {
+  max-width: 100%;
+}
+
+.profileFrame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid darkblue;
+  box-shadow: 2px 2px 0 darkblue;
+}
+
+.image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  margin: 0 auto;
+}
+
+.image-container > :not(.frame-overlay) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.image-container img:not(.frame-overlay) {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.frame-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.profileContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.profileContent main {
+  text-align: center;
+}
+
+.icon-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tag-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  background: aliceblue;
+  border: 1px solid #40576b;
+  color: #40576b;
+  font-size: 0.75rem;
+}
+
+.tag-divider {
+  margin: 0 0.25rem;
+  color: darkblue;
+  font-weight: 700;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: blue;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+
+a:hover {
+  color: darkblue;
+}
+
+.projects-container {
+  position: relative;
+  width: 100%;
+}
+
+.projects-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0;
+}
+
+@media (max-width: 48rem) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  .contentRow {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .contentRow > .card-wrapper {
+    width: 100%;
+    height: auto;
+  }
+
+  .contentRow > .card-wrapper .maincard {
+    height: auto;
+  }
+
+  .contentRow > .card-wrapper .maincard main {
+    gap: 1rem;
+  }
+
+  .profileFrame {
+    width: 100%;
+    height: auto;
+  }
+
+  .contentCol {
+    gap: 2.5rem;
+  }
+
+  .title {
+    top: -1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

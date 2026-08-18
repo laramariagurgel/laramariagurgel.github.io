@@ -1,0 +1,27 @@
+.project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(180deg, #fff, chartreuse);
+  border: 1px solid darkblue;
+  box-shadow: 2px 2px 0 darkblue;
+  border-radius: 50px;
+  color: #000;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.project-button:hover {
+  filter: saturate(1.5);
+}
+
+.project-button:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}

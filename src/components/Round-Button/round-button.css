@@ -1,0 +1,24 @@
+.arrowbutton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0.5rem;
+  background: linear-gradient(180deg, #fff, chartreuse);
+  border: 1px solid darkblue;
+  border-radius: 50%;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 1px 1px 0 darkblue;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.arrowbutton:hover {
+  filter: saturate(1.5);
+}
+
+.arrowbutton:active {
+  transform: translateY(calc(-50% + 1px)) translateX(1px);
+  box-shadow: none;
+}
