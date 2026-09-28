@@ -39,49 +39,10 @@ const hardSkills = [
 export default function App() {
   return (
     <div className="appContainer">
-      <div className="contentCol">
-        <div className="contentRow">
+      <div>
+        <div>
           <Card title="Sobre">
-            <main>
-              <h2>Olá, me chamo Lara Maria!</h2>
-
-              <p>
-                Desenvolvedora Front-end e UX/UI Designer apaixonada por criar
-                interfaces intuitivas, acessíveis e com personalidade visual
-                marcante.
-              </p>
-
-              <h2>Hard Skills</h2>
-
-              <section>
-                <div className="icon-container">
-                  {designTools.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
-                    </div>
-                  ))}
-
-                  <span className="tag-divider">|</span>
-
-                  {devSkills.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
-                    </div>
-                  ))}
-
-                  <span className="tag-divider">|</span>
-
-                  {hardSkills.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </main>
-          </Card>
-
-          <div className="profileFrame">
+            <main><div>
             <div className="image-container">
               <img
                 className="frame-overlay"
@@ -137,10 +98,48 @@ export default function App() {
               </a>
             </div>
           </div>
+              <h2>Olá, me chamo Lara Maria!</h2>
+
+              <p>
+                Desenvolvedora Front-end e UX/UI Designer apaixonada por criar
+                interfaces intuitivas, acessíveis e com personalidade visual
+                marcante.
+              </p>
+
+              <h2>Hard Skills</h2>
+
+              <section>
+                <div className="icon-container">
+                  {designTools.map((item) => (
+                    <div key={item} className="tag-item">
+                      {item}
+                    </div>
+                  ))}
+
+                  <span className="tag-divider">|</span>
+
+                  {devSkills.map((item) => (
+                    <div key={item} className="tag-item">
+                      {item}
+                    </div>
+                  ))}
+
+                  <span className="tag-divider">|</span>
+
+                  {hardSkills.map((item) => (
+                    <div key={item} className="tag-item">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </main>
+          </Card>
+
+          
         </div>
 
         <div className="projects-container">
-          <span className="title">Projetos</span>
           <div className="projects-wrapper">
             {projectData.map((project) => (
               <ProjectCard
