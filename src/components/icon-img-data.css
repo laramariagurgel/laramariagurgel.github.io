@@ -10,26 +10,5 @@
 .igcontainer img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.igcontainer button {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
-  transform: translateY(-50%);
-}
-
-.igcontainer button:first-of-type {
-  left: -2.25rem;
-}
-
-.igcontainer button:last-of-type {
-  right: -2.25rem;
-}
-
-.empty-message {
-  padding: 0.5rem;
-  color: #000;
-  font-size: 0.75rem;
+  object-fit: fill;
 }

@@ -26,7 +26,6 @@
 
 .cardcontent {
   height: 100%;
-  padding: 32px;
   display: flex;
   flex-direction: row;
 }

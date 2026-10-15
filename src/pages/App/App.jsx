@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { FaBehance, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
 
@@ -5,6 +7,7 @@ import Card from '../../components/Card/Card.jsx';
 import IconGallery from '../../components/Icon-Image-Data.jsx';
 import Divider from '../../components/Divider/Divider.jsx';
 import ProjectCard from '../../components/Project-Card/Project-Card.jsx';
+import DefButton from '../../components/Def-Button/Def-Button.jsx';
 import { projectData } from '../../components/project-data.js';
 
 import './app.css';
@@ -22,7 +25,7 @@ const devSkills = [
   'React & React Native',
   'Node.js',
   'Git',
-  'Expo',
+  'Expo'
 ];
 
 const hardSkills = [
@@ -33,128 +36,212 @@ const hardSkills = [
   'Experiência do Usuário (UX)',
   'Processos de Design',
   'Teste de Usabilidade',
-  'Comunicação visual',
+  'Comunicação visual'
+];
+
+const contacts = [
+  {
+    href: 'mailto:laramariagurgel0@gmail.com',
+    icon: <MdEmail />,
+    label: 'Email'
+  },
+  {
+    href: 'https://www.linkedin.com/in/laramgurgel/',
+    icon: <FaLinkedin />,
+    label: 'LinkedIn'
+  },
+  {
+    href: 'https://github.com/laralara1116',
+    icon: <FaGithub />,
+    label: 'GitHub'
+  },
+  {
+    href: 'https://www.behance.net/laramariagurgel',
+    icon: <FaBehance />,
+    label: 'Behance'
+  }
 ];
 
 export default function App() {
+  const [resetKey, setResetKey] = useState(0);
+
+  // Define qual card deve ficar na frente.
+  // Por padrão, Projetos começa na frente.
+  const [topCard, setTopCard] = useState('projetos');
+
+  const handleReset = () => {
+    setResetKey((prev) => prev + 1);
+    setTopCard('projetos');
+  };
+
   return (
-    <div className="appContainer">
-      <div>
-        <div>
-          <Card title="Sobre">
-            <main><div>
-            <div className="image-container">
-              <img
-                className="frame-overlay"
-                src="https://res.cloudinary.com/mwshocat/image/upload/v1786387228/frame.webp"
-                alt="Overlay Frame"
-              />
-              <IconGallery />
-            </div>
+    <>
+      {/* Botão para resetar as posições dos cards */}
+      <DefButton
+        onClick={handleReset}
+        className="reset-floating-btn"
+      >
+        Resetar Posições
+      </DefButton>
 
-            <div className="profileContent">
-              <main>
-                <h1>Lara Maria</h1>
-                <h3>
-                  Design Digital | Product Designer | UX/UI Designer |
-                  UX Researcher | Desenvolvimento Front-end
-                </h3>
-              </main>
+      <main className="appContainer">
+        <div className="tabs-stack">
 
-              <Divider />
-
-              <a href="mailto:laramariagurgel0@gmail.com">
-                <MdEmail /> Email
-              </a>
-
-              <Divider />
-
-              <a
-                href="https://www.linkedin.com/in/laramgurgel/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaLinkedin /> LinkedIn
-              </a>
-
-              <Divider />
-
-              <a
-                href="https://github.com/laralara1116"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaGithub /> GitHub
-              </a>
-
-              <Divider />
-
-              <a
-                href="https://www.behance.net/laramariagurgel"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaBehance /> Behance
-              </a>
-            </div>
-          </div>
-              <h2>Olá, me chamo Lara Maria!</h2>
-
-              <p>
-                Desenvolvedora Front-end e UX/UI Designer apaixonada por criar
-                interfaces intuitivas, acessíveis e com personalidade visual
-                marcante.
-              </p>
-
-              <h2>Hard Skills</h2>
-
-              <section>
-                <div className="icon-container">
-                  {designTools.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
+          {/* Card Sobre */}
+          <motion.div
+            key={`sobre-${resetKey}`}
+            drag
+            dragConstraints={{
+              top: -200,
+              left: -200,
+              right: 200,
+              bottom: 200
+            }}
+            dragElastic={0}
+            dragMomentum={false}
+            onDragStart={() => setTopCard('sobre')}
+            style={{
+              zIndex: topCard === 'sobre' ? 3 : 1
+            }}
+            whileDrag={{
+              scale: 1.02,
+              cursor: 'grabbing',
+              transition: { duration: 0 }
+            }}
+            transition={{ duration: 0 }}
+            className="tab-card tab-1"
+          >
+            <Card title="Sobre">
+              <section className="sobre">
+                <header className="sobre-topo">
+                  <div className="image-container">
+                    <div className="avatar-content">
+                      <IconGallery />
                     </div>
-                  ))}
 
-                  <span className="tag-divider">|</span>
+                    <img
+                      className="frame-overlay"
+                      src="https://res.cloudinary.com/mwshocat/image/upload/v1790622663/frame.png"
+                      alt="Moldura da foto"
+                    />
+                  </div>
 
-                  {devSkills.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
+                  <div className="sobre-topo-texto">
+                    <h2>Lara Maria</h2>
+
+                    <h3>
+                      Design Digital | Product Designer | UX/UI Designer |
+                      UX Researcher | Desenvolvimento Front-end
+                    </h3>
+                  </div>
+                </header>
+
+                <div className="sobre-base">
+                  <nav
+                    className="sobre-esquerda"
+                    aria-label="Links de contato"
+                  >
+                    {contacts.map((contact, index) => (
+                      <div key={contact.label}>
+                        <a
+                          href={contact.href}
+                          target={
+                            contact.href.startsWith('http')
+                              ? '_blank'
+                              : undefined
+                          }
+                          rel={
+                            contact.href.startsWith('http')
+                              ? 'noreferrer'
+                              : undefined
+                          }
+                        >
+                          {contact.icon}
+                          {contact.label}
+                        </a>
+
+                        {index < contacts.length - 1 && <Divider />}
+                      </div>
+                    ))}
+                  </nav>
+
+                  <section className="sobre-direita">
+                    <h2>Olá, me chamo Lara Maria!</h2>
+
+                    <p>
+                      Sou designer de produtos com 2 anos de experiência em pesquisa UX e design de produtos digitais. Trabalhei em discovery, entrevistas, arquitetura da informação e prototipação no Figma. Busco oportunidades como product designer, UX/UI designer ou UX researcher. Gosto de assistir séries e aprender novos idiomas.
+                    </p>
+
+                    <h2>Hard Skills</h2>
+
+                    <div className="skills">
+                      {designTools.map((skill) => (
+                        <span className="tag-item" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
+
+                      {devSkills.map((skill) => (
+                        <span className="tag-item" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
+
+                      {hardSkills.map((skill) => (
+                        <span className="tag-item" key={skill}>
+                          {skill}
+                        </span>
+                      ))}
                     </div>
-                  ))}
-
-                  <span className="tag-divider">|</span>
-
-                  {hardSkills.map((item) => (
-                    <div key={item} className="tag-item">
-                      {item}
-                    </div>
-                  ))}
+                  </section>
                 </div>
               </section>
-            </main>
-          </Card>
+            </Card>
+          </motion.div>
 
-          
-        </div>
+          {/* Card Projetos */}
+          <motion.div
+            key={`projetos-${resetKey}`}
+            drag
+            dragConstraints={{
+              top: -200,
+              left: -200,
+              right: 200,
+              bottom: 200
+            }}
+            dragElastic={0}
+            dragMomentum={false}
+            onDragStart={() => setTopCard('projetos')}
+            style={{
+              zIndex: topCard === 'projetos' ? 3 : 1
+            }}
+            whileDrag={{
+              scale: 1.02,
+              cursor: 'grabbing',
+              transition: { duration: 0 }
+            }}
+            transition={{ duration: 0 }}
+            className="tab-card tab-2"
+          >
+            <Card title="Projetos">
+              <section className="projects-wrapper">
+                {projectData.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    id={project.id}
+                    title={project.title}
+                    category={project.category}
+                    overview={project.overview}
+                    tags={project.tags}
+                    url={project.cover}
+                  />
+                ))}
+              </section>
+            </Card>
+          </motion.div>
 
-        <div className="projects-container">
-          <div className="projects-wrapper">
-            {projectData.map((project) => (
-              <ProjectCard
-                key={project.id}
-                id={project.id}
-                title={project.title}
-                category={project.category}
-                overview={project.overview}
-                tags={project.tags}
-                url={project.cover}
-              />
-            ))}
-          </div>
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

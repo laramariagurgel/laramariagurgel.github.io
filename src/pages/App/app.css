@@ -1,5 +1,9 @@
-* {
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 html {
@@ -7,260 +11,246 @@ html {
 }
 
 body {
-  min-height: 100vh;
   margin: 0;
-  padding: 1.5rem 1rem;
-  background: url('https://res.cloudinary.com/mwshocat/image/upload/v1786369394/bg.jpg') center / cover fixed;
-  color: #000;
-  font-family: Arial, Helvetica, sans-serif;
+  padding: 32px 16px;
+  background-image: url('https://res.cloudinary.com/mwshocat/image/upload/v1790620248/bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 h1,
 h2,
 h3,
 p {
-  margin-top: 0;
+  margin: 0;
 }
 
 h1 {
-  margin-bottom: 0.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: darkblue;
+  font-size: 32px;
+  color: hwb(0 0% 95%);
+  font-weight: normal;
 }
 
 h2 {
-  margin-bottom: 0.5rem;
-  color: darkblue;
-  font-size: 1.125rem;
-  line-height: 1.3;
+  font-size: 18px;
+  color: hwb(0 0% 95%);
+  font-weight: normal;
 }
 
 h3 {
-  margin-bottom: 0.5rem;
-  color: #40576b;
-  font-size: 0.8rem;
-  font-weight: lighter;
+  font-size: 14px;
+  color: hwb(0 0% 95%);
+  font-weight: normal;
   line-height: 1.4;
 }
 
 p {
-  margin-bottom: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.5;
+  color: hwb(0 0% 95%);
+  font-weight: normal;
 }
+
+/* ==========================================================================
+   APP CONTAINER
+   ========================================================================== */
 
 .appContainer {
-  width: 100%;
-  max-width: 56.25rem;
-  margin: 0 auto;
-}
-
-.contentCol {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
-  width: 100%;
-}
-
-.contentRow {
-  display: grid;
-  grid-template-columns: minmax(0, 69%) minmax(0, 28%);
-  align-items: stretch;
-  gap: 1.5rem;
-  width: 100%;
-  margin-top: 1rem;
-}
-
-.contentRow > .card-wrapper {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: 100%;
-}
-
-.contentRow > .card-wrapper .maincard {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
   width: 100%;
-  height: 100%;
-}
-
-.contentRow > .card-wrapper .maincard main {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  height: 100%;
-}
-
-.contentRow > .card-wrapper .maincard main h2,
-.contentRow > .card-wrapper .maincard main p {
-  margin-bottom: 0;
-}
-
-.contentRow > .card-wrapper .maincard > * {
-  max-width: 100%;
-}
-
-.profileFrame {
+  max-width: 900px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 32px;
+  padding-top: 40px;
+}
+
+/* ==========================================================================
+   BOTÃO DE RESET
+   ========================================================================== */
+
+.reset-floating-btn {
+  position: fixed !important;
+  top: 16px !important;
+  left: 16px !important;
+  z-index: 999999 !important;
+  width: auto !important;
+}
+
+/* ==========================================================================
+   ESTRUTURA DE CARDS EMPILHADOS E ARRASTÁVEIS
+   ========================================================================== */
+
+.tabs-stack {
+  position: relative;
   width: 100%;
-  min-width: 0;
-  height: 100%;
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid darkblue;
-  box-shadow: 2px 2px 0 darkblue;
+  min-height: 850px;
+}
+
+.tab-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.tab-card:active {
+  cursor: grabbing;
+}
+
+/* Card Sobre: posição inicial */
+
+.tab-1 {
+  top: 0;
+  left: -64px;
+  z-index: 1;
+}
+
+/* Card Projetos: deslocamento inicial de 16px */
+
+.tab-2 {
+  top: 432px;
+  left: 64px;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   COMPONENTES INTERNOS: SOBRE, SKILLS E PROJETOS
+   ========================================================================== */
+
+.sobre {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: #f4f8fb;
+  border: 2px solid #6b8ca8;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px white inset,
+    2px 2px 0 #315a7d;
+}
+
+.sobre-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 130px;
+  padding: 12px 16px;
+  background-image: url('https://res.cloudinary.com/mwshocat/image/upload/v1790619714/about-bg.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border-bottom: 2px solid #8aa8c1;
+}
+
+.sobre-topo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .image-container {
   position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 6.25rem;
-  height: 6.25rem;
-  margin: 0 auto;
 }
 
-.image-container > :not(.frame-overlay) {
-  position: relative;
+.avatar-content {
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.avatar-content img,
+.avatar-content svg {
   width: 100%;
   height: 100%;
-}
-
-.image-container img:not(.frame-overlay) {
-  width: 80%;
-  height: 80%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .frame-overlay {
   position: absolute;
-  inset: 0;
-  z-index: 10;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: 90px !important;
+  height: 90px !important;
+  display: block !important;
+  z-index: 10 !important;
   pointer-events: none;
 }
 
-.profileContent {
+.sobre-base {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  min-height: 300px;
+}
+
+.sobre-esquerda {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-  margin-top: 0.75rem;
+  gap: 8px;
+  padding: 12px;
+  background: #edf4f8;
+  border-right: 2px solid #9db5c8;
 }
 
-.profileContent main {
-  text-align: center;
+.sobre-esquerda a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: hwb(0 0% 95%);
+  font-size: 13px;
+  font-weight: normal;
+  text-decoration: none;
 }
 
-.icon-container {
+.sobre-esquerda a:hover {
+  color: hwb(0 0% 95%);
+  text-decoration: underline;
+}
+
+.sobre-direita {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: aliceblue;
+}
+
+.skills {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 6px;
 }
 
 .tag-item {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.625rem;
-  background: aliceblue;
-  border: 1px solid #40576b;
-  color: #40576b;
-  font-size: 0.75rem;
-}
-
-.tag-divider {
-  margin: 0 0.25rem;
-  color: darkblue;
-  font-weight: 700;
-}
-
-a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: blue;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.15rem;
-}
-
-a:hover {
-  color: darkblue;
-}
-
-.projects-container {
-  position: relative;
-  width: 100%;
+  padding: 4px 8px;
+  background: #eef5fa;
+  border: 1px solid #8ba7bb;
+  border-radius: 2px;
+  color: hsl(0, 0%, 32%);
+  font-size: 11px;
+  font-weight: normal;
 }
 
 .projects-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 0;
-}
-
-@media (max-width: 48rem) {
-  body {
-    padding: 1rem 0.75rem;
-  }
-
-  .contentRow {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-top: 1rem;
-  }
-
-  .contentRow > .card-wrapper {
-    width: 100%;
-    height: auto;
-  }
-
-  .contentRow > .card-wrapper .maincard {
-    height: auto;
-  }
-
-  .contentRow > .card-wrapper .maincard main {
-    gap: 1rem;
-  }
-
-  .profileFrame {
-    width: 100%;
-    height: auto;
-  }
-
-  .contentCol {
-    gap: 2.5rem;
-  }
-
-  .title {
-    top: -1.5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+  gap: 24px;
 }

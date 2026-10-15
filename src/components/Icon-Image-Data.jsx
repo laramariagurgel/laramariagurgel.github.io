@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import RoundButton from './Round-Button/Round-Button.jsx';
 import './icon-img-data.css';
 
 const modules = import.meta.glob(
@@ -32,15 +30,8 @@ export default function IconGallery() {
 
   return (
     <div className="igcontainer">
-      <RoundButton onClick={prev}>
-        <FaChevronLeft />
-      </RoundButton>
 
       <img src={imgs[idx]} alt="Ícone de perfil" loading="lazy" />
-
-      <RoundButton onClick={next}>
-        <FaChevronRight />
-      </RoundButton>
     </div>
   );
 }

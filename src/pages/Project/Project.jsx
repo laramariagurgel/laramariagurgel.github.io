@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
 import { projectData } from '../../components/project-data.js';
+import Card from '../../components/Card/Card.jsx';
 import DefButton from '../../components/Def-Button/Def-Button.jsx';
 
 import './project.css';
@@ -41,9 +42,9 @@ export default function Project() {
     : null;
 
   return (
+    <Card title='Projeto'>
     <div className="project-wrapper">
       <div className="project-container">
-        <span className="title">Projeto</span>
 
         <header className="project-header">
           <Link to="/" className="back-button" aria-label="Voltar para a página inicial">
@@ -255,5 +256,6 @@ export default function Project() {
         )}
       </div>
     </div>
+    </Card>
   );
 }
