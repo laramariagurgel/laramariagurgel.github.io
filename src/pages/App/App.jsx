@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaBehance, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
@@ -64,10 +64,27 @@ const contacts = [
 
 export default function App() {
   const [resetKey, setResetKey] = useState(0);
-
-  // Define qual card deve ficar na frente.
-  // Por padrão, Projetos começa na frente.
   const [topCard, setTopCard] = useState('projetos');
+
+  // Detecta quando a tela é pequena.
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia('(max-width: 768px)').matches
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 768px)');
+
+    const handleScreenChange = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener('change', handleScreenChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleScreenChange);
+    };
+  }, []);
 
   const handleReset = () => {
     setResetKey((prev) => prev + 1);
@@ -76,21 +93,22 @@ export default function App() {
 
   return (
     <>
-      {/* Botão para resetar as posições dos cards */}
-      <DefButton
-        onClick={handleReset}
-        className="reset-floating-btn"
-      >
-        Resetar Posições
-      </DefButton>
+      {!isMobile && (
+        <DefButton
+          onClick={handleReset}
+          className="reset-floating-btn"
+        >
+          Resetar Posições
+        </DefButton>
+      )}
 
-      <main className="appContainer">
+      <main className={`appContainer ${isMobile ? 'mobile-layout' : ''}`}>
         <div className="tabs-stack">
 
           {/* Card Sobre */}
           <motion.div
             key={`sobre-${resetKey}`}
-            drag
+            drag={!isMobile}
             dragConstraints={{
               top: -200,
               left: -200,
@@ -101,13 +119,17 @@ export default function App() {
             dragMomentum={false}
             onDragStart={() => setTopCard('sobre')}
             style={{
-              zIndex: topCard === 'sobre' ? 3 : 1
+              zIndex: isMobile ? 'auto' : topCard === 'sobre' ? 3 : 1
             }}
-            whileDrag={{
-              scale: 1.02,
-              cursor: 'grabbing',
-              transition: { duration: 0 }
-            }}
+            whileDrag={
+              !isMobile
+                ? {
+                    scale: 1.02,
+                    cursor: 'grabbing',
+                    transition: { duration: 0 }
+                  }
+                : undefined
+            }
             transition={{ duration: 0 }}
             className="tab-card tab-1"
           >
@@ -169,7 +191,12 @@ export default function App() {
                     <h2>Olá, me chamo Lara Maria!</h2>
 
                     <p>
-                      Sou designer de produtos com 2 anos de experiência em pesquisa UX e design de produtos digitais. Trabalhei em discovery, entrevistas, arquitetura da informação e prototipação no Figma. Busco oportunidades como product designer, UX/UI designer ou UX researcher. Gosto de assistir séries e aprender novos idiomas.
+                      Sou designer de produtos com 2 anos de experiência em
+                      pesquisa UX e design de produtos digitais. Trabalhei em
+                      discovery, entrevistas, arquitetura da informação e
+                      prototipação no Figma. Busco oportunidades como product
+                      designer, UX/UI designer ou UX researcher. Gosto de
+                      assistir séries e aprender novos idiomas.
                     </p>
 
                     <h2>Hard Skills</h2>
@@ -202,7 +229,7 @@ export default function App() {
           {/* Card Projetos */}
           <motion.div
             key={`projetos-${resetKey}`}
-            drag
+            drag={!isMobile}
             dragConstraints={{
               top: -200,
               left: -200,
@@ -213,13 +240,17 @@ export default function App() {
             dragMomentum={false}
             onDragStart={() => setTopCard('projetos')}
             style={{
-              zIndex: topCard === 'projetos' ? 3 : 1
+              zIndex: isMobile ? 'auto' : topCard === 'projetos' ? 3 : 1
             }}
-            whileDrag={{
-              scale: 1.02,
-              cursor: 'grabbing',
-              transition: { duration: 0 }
-            }}
+            whileDrag={
+              !isMobile
+                ? {
+                    scale: 1.02,
+                    cursor: 'grabbing',
+                    transition: { duration: 0 }
+                  }
+                : undefined
+            }
             transition={{ duration: 0 }}
             className="tab-card tab-2"
           >
