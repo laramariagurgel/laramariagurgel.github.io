@@ -7,6 +7,7 @@
 .project-wrapper {
   width: 100%;
   margin: 0 auto;
+  overflow: hidden; /* Evita barras de rolagem durante o zoom/contração */
 }
 
 .project-container {
@@ -16,6 +17,42 @@
   gap: 1.5rem;
   padding: 1.5rem;
   background: white;
+  
+  /* Configuração para centralizar a escala de zoom do Windows */
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Animação de Abertura (Expandir) */
+.project-container.opening {
+  animation: windowsOpen 0.35s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+/* Animação de Fechamento (Contrair) */
+.project-container.closing {
+  animation: windowsClose 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes windowsOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes windowsClose {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75) translateY(15px); /* Contrai de forma visível ao fechar */
+  }
 }
 
 .project-header {

@@ -163,6 +163,7 @@ export default function App() {
                     className="sobre-esquerda"
                     aria-label="Links de contato"
                   >
+                    <h2 style={{ color: 'orange', fontSize: '16px', paddingBottom: '8px' }}>Outros links</h2>
                     {contacts.map((contact, index) => (
                       <div key={contact.label}>
                         <a
@@ -188,7 +189,7 @@ export default function App() {
                   </nav>
 
                   <section className="sobre-direita">
-                    <h2>Olá, me chamo Lara Maria!</h2>
+                    <h2 style={{ fontWeight: 'bold', fontSize: '24px' }}>Sobre mim</h2>
 
                     <p>
                       Sou designer de produtos com 2 anos de experiência em
@@ -199,7 +200,7 @@ export default function App() {
                       assistir séries e aprender novos idiomas.
                     </p>
 
-                    <h2>Hard Skills</h2>
+                    <h2 style={{ color: 'orange', fontSize: '24px' }}>Sou boa nisso!</h2>
 
                     <div className="skills">
                       {designTools.map((skill) => (

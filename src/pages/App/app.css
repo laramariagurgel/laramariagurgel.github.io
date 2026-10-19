@@ -12,7 +12,6 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 32px 16px;
   background-image: url('https://res.cloudinary.com/mwshocat/image/upload/v1790620248/bg.jpg');
   background-repeat: no-repeat;
   background-position: center;
@@ -66,7 +65,7 @@ p {
   flex-direction: column;
   align-items: center;
   gap: 32px;
-  padding-top: 40px;
+  padding: 16px;
 }
 
 /* ==========================================================================
@@ -116,8 +115,9 @@ p {
 /* Card Projetos */
 
 .tab-2 {
-  top: 432px;
+  top: 464px;
   left: 64px;
+  padding-bottom: 16px;
   z-index: 2;
 }
 
@@ -342,7 +342,7 @@ p {
   }
 
   .sobre-topo-texto h2 {
-    font-size: 21px;
+    font-size: 25px;
   }
 
   .sobre-topo-texto h3 {
