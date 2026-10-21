@@ -6,6 +6,7 @@ export default function DefButton({
   href,
   target,
   rel,
+  disabled = false,
   className = '', // Aceita classes adicionais
 }) {
   const combinedClasses = `project-button ${className}`.trim();
@@ -19,7 +20,12 @@ export default function DefButton({
   }
 
   return (
-    <button className={combinedClasses} onClick={onClick} type="button">
+    <button
+      className={combinedClasses}
+      onClick={onClick}
+      disabled={disabled}
+      type="button"
+    >
       {children}
     </button>
   );

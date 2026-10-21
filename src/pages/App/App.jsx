@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useDragControls } from 'framer-motion';
 import { FaBehance, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { MdEmail } from 'react-icons/md';
 
@@ -39,6 +39,8 @@ const hardSkills = [
   'Comunicação visual'
 ];
 
+const allSkills = [...designTools, ...devSkills, ...hardSkills];
+
 const contacts = [
   {
     href: 'mailto:laramariagurgel0@gmail.com',
@@ -62,9 +64,47 @@ const contacts = [
   }
 ];
 
+/**
+ * Mantém o card dentro da página enquanto ele é arrastado.
+ * Usa as dimensões da página medidas no início do arrastar (bounds),
+ * para a área não crescer conforme o card é puxado para baixo.
+ */
+const keepInsidePage = (element, x, y, bounds) => {
+  if (!element) return;
+
+  const rect = element.getBoundingClientRect();
+  const left = rect.left + window.scrollX;
+  const right = rect.right + window.scrollX;
+  const top = rect.top + window.scrollY;
+  const bottom = rect.bottom + window.scrollY;
+
+  let dx = 0;
+  let dy = 0;
+
+  if (right > bounds.width) dx = bounds.width - right;
+  if (left + dx < 0) dx = -left;
+
+  if (bottom > bounds.height) dy = bounds.height - bottom;
+  if (top + dy < 0) dy = -top;
+
+  if (dx) x.set(x.get() + dx);
+  if (dy) y.set(y.get() + dy);
+};
+
 export default function App() {
   const [resetKey, setResetKey] = useState(0);
   const [topCard, setTopCard] = useState('projetos');
+
+  // Posição de cada card e referência ao elemento, para limitar o arraste
+  const sobreX = useMotionValue(0);
+  const sobreY = useMotionValue(0);
+  const projetosX = useMotionValue(0);
+  const projetosY = useMotionValue(0);
+  const sobreControls = useDragControls();
+  const projetosControls = useDragControls();
+  const sobreRef = useRef(null);
+  const projetosRef = useRef(null);
+  const bounds = useRef({ width: 0, height: 0 });
 
   // Detecta quando a tela é pequena.
   const [isMobile, setIsMobile] = useState(
@@ -73,64 +113,68 @@ export default function App() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 768px)');
-
-    const handleScreenChange = (event) => {
-      setIsMobile(event.matches);
-    };
+    const handleScreenChange = (event) => setIsMobile(event.matches);
 
     setIsMobile(mediaQuery.matches);
     mediaQuery.addEventListener('change', handleScreenChange);
 
-    return () => {
-      mediaQuery.removeEventListener('change', handleScreenChange);
-    };
+    return () => mediaQuery.removeEventListener('change', handleScreenChange);
   }, []);
 
   const handleReset = () => {
+    [sobreX, sobreY, projetosX, projetosY].forEach((value) => value.set(0));
     setResetKey((prev) => prev + 1);
     setTopCard('projetos');
   };
 
+  // O arraste só começa ao clicar na parte azul (barra de título e bordas),
+  // nunca no conteúdo branco (.maincard).
+  const dragProps = (name, ref, x, y, controls) => ({
+    ref,
+    drag: !isMobile,
+    dragListener: false,
+    dragControls: controls,
+    onPointerDown: (event) => {
+      if (isMobile || event.button !== 0) return;
+      if (event.target.closest('.maincard')) return;
+      event.preventDefault();
+      controls.start(event);
+    },
+    dragElastic: 0,
+    dragMomentum: false,
+    onDragStart: () => {
+      setTopCard(name);
+      // Mede a página uma vez no início do arraste
+      bounds.current = {
+        width: document.documentElement.clientWidth,
+        height: Math.max(
+          document.documentElement.scrollHeight,
+          window.innerHeight
+        )
+      };
+    },
+    onDrag: () => keepInsidePage(ref.current, x, y, bounds.current),
+    style: { x, y, zIndex: isMobile ? 'auto' : topCard === name ? 3 : 1 },
+    whileDrag: !isMobile
+      ? { scale: 1.02, cursor: 'grabbing', transition: { duration: 0 } }
+      : undefined,
+    transition: { duration: 0 }
+  });
+
   return (
     <>
       {!isMobile && (
-        <DefButton
-          onClick={handleReset}
-          className="reset-floating-btn"
-        >
+        <DefButton onClick={handleReset} className="reset-floating-btn">
           Resetar Posições
         </DefButton>
       )}
 
       <main className={`appContainer ${isMobile ? 'mobile-layout' : ''}`}>
         <div className="tabs-stack">
-
           {/* Card Sobre */}
           <motion.div
             key={`sobre-${resetKey}`}
-            drag={!isMobile}
-            dragConstraints={{
-              top: -200,
-              left: -200,
-              right: 200,
-              bottom: 200
-            }}
-            dragElastic={0}
-            dragMomentum={false}
-            onDragStart={() => setTopCard('sobre')}
-            style={{
-              zIndex: isMobile ? 'auto' : topCard === 'sobre' ? 3 : 1
-            }}
-            whileDrag={
-              !isMobile
-                ? {
-                    scale: 1.02,
-                    cursor: 'grabbing',
-                    transition: { duration: 0 }
-                  }
-                : undefined
-            }
-            transition={{ duration: 0 }}
+            {...dragProps('sobre', sobreRef, sobreX, sobreY, sobreControls)}
             className="tab-card tab-1"
           >
             <Card title="Sobre">
@@ -159,37 +203,31 @@ export default function App() {
                 </header>
 
                 <div className="sobre-base">
-                  <nav
-                    className="sobre-esquerda"
-                    aria-label="Links de contato"
-                  >
-                    <h2 style={{ color: 'orange', fontSize: '16px', paddingBottom: '8px' }}>Outros links</h2>
-                    {contacts.map((contact, index) => (
-                      <div key={contact.label}>
-                        <a
-                          href={contact.href}
-                          target={
-                            contact.href.startsWith('http')
-                              ? '_blank'
-                              : undefined
-                          }
-                          rel={
-                            contact.href.startsWith('http')
-                              ? 'noreferrer'
-                              : undefined
-                          }
-                        >
-                          {contact.icon}
-                          {contact.label}
-                        </a>
+                  <nav className="sobre-esquerda" aria-label="Links de contato">
+                    <h2 className="sobre-esquerda-titulo">Outros links</h2>
 
-                        {index < contacts.length - 1 && <Divider />}
-                      </div>
-                    ))}
+                    {contacts.map((contact, index) => {
+                      const isExternal = contact.href.startsWith('http');
+
+                      return (
+                        <div key={contact.label}>
+                          <a
+                            href={contact.href}
+                            target={isExternal ? '_blank' : undefined}
+                            rel={isExternal ? 'noreferrer' : undefined}
+                          >
+                            {contact.icon}
+                            {contact.label}
+                          </a>
+
+                          {index < contacts.length - 1 && <Divider />}
+                        </div>
+                      );
+                    })}
                   </nav>
 
                   <section className="sobre-direita">
-                    <h2 style={{ fontWeight: 'bold', fontSize: '24px' }}>Sobre mim</h2>
+                    <h2 className="sobre-titulo">Sobre mim</h2>
 
                     <p>
                       Sou designer de produtos com 2 anos de experiência em
@@ -200,22 +238,12 @@ export default function App() {
                       assistir séries e aprender novos idiomas.
                     </p>
 
-                    <h2 style={{ color: 'orange', fontSize: '24px' }}>Sou boa nisso!</h2>
+                    <h2 className="sobre-titulo sobre-titulo-destaque">
+                      Sou boa nisso!
+                    </h2>
 
                     <div className="skills">
-                      {designTools.map((skill) => (
-                        <span className="tag-item" key={skill}>
-                          {skill}
-                        </span>
-                      ))}
-
-                      {devSkills.map((skill) => (
-                        <span className="tag-item" key={skill}>
-                          {skill}
-                        </span>
-                      ))}
-
-                      {hardSkills.map((skill) => (
+                      {allSkills.map((skill) => (
                         <span className="tag-item" key={skill}>
                           {skill}
                         </span>
@@ -230,29 +258,7 @@ export default function App() {
           {/* Card Projetos */}
           <motion.div
             key={`projetos-${resetKey}`}
-            drag={!isMobile}
-            dragConstraints={{
-              top: -200,
-              left: -200,
-              right: 200,
-              bottom: 200
-            }}
-            dragElastic={0}
-            dragMomentum={false}
-            onDragStart={() => setTopCard('projetos')}
-            style={{
-              zIndex: isMobile ? 'auto' : topCard === 'projetos' ? 3 : 1
-            }}
-            whileDrag={
-              !isMobile
-                ? {
-                    scale: 1.02,
-                    cursor: 'grabbing',
-                    transition: { duration: 0 }
-                  }
-                : undefined
-            }
-            transition={{ duration: 0 }}
+            {...dragProps('projetos', projetosRef, projetosX, projetosY, projetosControls)}
             className="tab-card tab-2"
           >
             <Card title="Projetos">
@@ -271,7 +277,6 @@ export default function App() {
               </section>
             </Card>
           </motion.div>
-
         </div>
       </main>
     </>

@@ -1,27 +1,38 @@
+/* Botão: verde chapado com contorno e sombra dura, como as caixas do site */
 .project-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   padding: 16px;
-  background: linear-gradient(180deg, #fff, chartreuse);
+  background: linear-gradient(white, #7fff00);
   border: 1px solid darkblue;
   box-shadow: 2px 2px 0 darkblue;
-  border-radius: 50px;
-  color: #000;
+  border-radius: 16px;
+  color: darkblue;
   font: inherit;
   font-size: 0.95rem;
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
-}
-
-.project-button:hover {
-  filter: saturate(1.5);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
 }
 
 .project-button:active {
   transform: translate(1px, 1px);
+  background: hsl(90, 100%, 45%);
   box-shadow: none;
+}
+
+.project-button:focus-visible {
+  outline: 2px solid var(--aero-blue, #1e78d6);
+  outline-offset: 2px;
+}
+
+.project-button:disabled {
+  background: var(--aero-bar, #cfe8fb);
+  color: #40576b;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
 }

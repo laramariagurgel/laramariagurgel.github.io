@@ -5,6 +5,21 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+:root {
+  /* Mesmos tokens da página de projeto */
+  --project-border: 1px solid darkblue;
+  --project-shadow: 2px 2px 0 darkblue;
+  --aero-sky: #e9f6ff;
+  --aero-glass: #f4faff;
+  --aero-bar: #cfe8fb;
+  --aero-aqua: #7fd1f7;
+  --aero-blue: #1e78d6;
+  --accent-orange: #c76a00;
+  --accent-green: #7fff00;
+  --accent-green-hover: #a6ff4d;
+  --radius: 0;
+}
+
 html {
   min-height: 100%;
 }
@@ -115,14 +130,14 @@ p {
 /* Card Projetos */
 
 .tab-2 {
-  top: 464px;
+  top: 484px;
   left: 64px;
   padding-bottom: 16px;
   z-index: 2;
 }
 
 /* ==========================================================================
-   COMPONENTES INTERNOS: SOBRE, SKILLS E PROJETOS
+   SOBRE
    ========================================================================== */
 
 .sobre {
@@ -130,12 +145,12 @@ p {
   display: flex;
   flex-direction: column;
   gap: 0;
-  background-color: #f4f8fb;
-  border: 2px solid #6b8ca8;
-  border-radius: 4px;
+  background-color: var(--aero-glass);
+  border: var(--project-border);
+  border-radius: 0;
   box-shadow:
-    0 0 0 1px white inset,
-    2px 2px 0 #315a7d;
+    0 0 0 1px #ffffff inset,
+    var(--project-shadow);
 }
 
 .sobre-topo {
@@ -147,7 +162,7 @@ p {
   background-image: url('https://res.cloudinary.com/mwshocat/image/upload/v1792328040/about-bg.png');
   background-repeat: no-repeat;
   background-position: top;
-  border-bottom: 2px solid #8aa8c1;
+  border-bottom: var(--project-border);
 }
 
 .sobre-topo-texto {
@@ -201,20 +216,29 @@ p {
   min-height: 300px;
 }
 
+/* Coluna de contatos: azul-gelo, como a barra de título */
+
 .sobre-esquerda {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: #edf4f8;
-  border-right: 2px solid #9db5c8;
+  background: var(--aero-sky);
+  border-right: var(--project-border);
+}
+
+.sobre-esquerda-titulo {
+  padding-bottom: 8px;
+  color: var(--accent-orange);
+  font-size: 16px;
 }
 
 .sobre-esquerda a {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: hwb(0 0% 95%);
+  padding: 2px 4px;
+  color: darkblue;
   font-size: 13px;
   font-weight: normal;
   text-decoration: none;
@@ -222,8 +246,13 @@ p {
 }
 
 .sobre-esquerda a:hover {
-  color: hwb(0 0% 95%);
+  background: var(--aero-bar);
   text-decoration: underline;
+}
+
+.sobre-esquerda a:focus-visible {
+  outline: 2px solid var(--aero-blue);
+  outline-offset: 1px;
 }
 
 .sobre-direita {
@@ -232,7 +261,22 @@ p {
   gap: 14px;
   min-width: 0;
   padding: 16px;
-  background: aliceblue;
+  background: var(--aero-glass);
+}
+
+/* Títulos com a mesma linha azul das seções do projeto */
+
+.sobre-titulo {
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--aero-blue);
+  color: darkblue;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.sobre-titulo-destaque {
+  color: var(--accent-orange);
+  font-weight: normal;
 }
 
 .skills {
@@ -243,10 +287,10 @@ p {
 
 .tag-item {
   padding: 4px 8px;
-  background: #eef5fa;
-  border: 1px solid #8ba7bb;
-  border-radius: 2px;
-  color: hsl(0, 0%, 32%);
+  background: #dcefff;
+  border: 1px solid #40576b;
+  border-radius: 0;
+  color: #2d4357;
   font-size: 11px;
   font-weight: normal;
   overflow-wrap: anywhere;
@@ -318,8 +362,6 @@ p {
     cursor: default;
   }
 
-  /* Sobre */
-
   .sobre {
     width: 100%;
     min-width: 0;
@@ -372,7 +414,7 @@ p {
     gap: 12px;
     padding: 14px;
     border-right: none;
-    border-bottom: 2px solid #9db5c8;
+    border-bottom: var(--project-border);
   }
 
   .sobre-esquerda > div {
@@ -413,8 +455,6 @@ p {
     font-size: 11px;
   }
 
-  /* Projetos */
-
   .projects-wrapper {
     width: 100%;
     gap: 20px;
@@ -424,8 +464,6 @@ p {
     max-width: 100%;
     min-width: 0;
   }
-
-  /* Evita que imagens ou elementos internos ultrapassem os cards */
 
   .tab-card img {
     max-width: 100%;
