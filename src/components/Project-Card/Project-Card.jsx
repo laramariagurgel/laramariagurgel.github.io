@@ -28,14 +28,55 @@ export default function ProjectCard({
     <>
       <article className="projectcard">
         <div className="projectcard-img-container">
-          <img
-            className="projectcard-img"
-            src={url}
-            alt={title}
-            width="672"
-            height="635"
-            loading="lazy"
-          />
+          <div className="ps2-stage">
+            <div className="ps2-float">
+              <div className="ps2-cube">
+                <div className="ps2-cube-face ps2-cube-face--front">
+                  <img
+                    className="projectcard-img ps2-retro-img"
+                    src={url}
+                    alt={title}
+                    width="672"
+                    height="635"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div
+                  className="ps2-cube-face ps2-cube-face--back"
+                  aria-hidden="true"
+                >
+                  <img
+                    className="projectcard-img ps2-retro-img"
+                    src={url}
+                    alt=""
+                    width="672"
+                    height="635"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div
+                  className="ps2-cube-face ps2-cube-face--right"
+                  aria-hidden="true"
+                />
+                <div
+                  className="ps2-cube-face ps2-cube-face--left"
+                  aria-hidden="true"
+                />
+                <div
+                  className="ps2-cube-face ps2-cube-face--top"
+                  aria-hidden="true"
+                />
+                <div
+                  className="ps2-cube-face ps2-cube-face--bottom"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+
+            <div className="ps2-ground-shadow" aria-hidden="true" />
+          </div>
         </div>
 
         <div className="projectcard-info">
@@ -60,7 +101,7 @@ export default function ProjectCard({
               onClick={handleOpenProject}
               disabled={isOpening}
             >
-              Me mostre mais
+              Venha ver mais
             </DefButton>
           </div>
         </div>

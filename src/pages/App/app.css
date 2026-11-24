@@ -6,7 +6,6 @@
 }
 
 :root {
-  /* Mesmos tokens da página de projeto */
   --project-border: 1px solid darkblue;
   --project-shadow: 2px 2px 0 darkblue;
   --aero-sky: #e9f6ff;
@@ -18,6 +17,13 @@
   --accent-green: #7fff00;
   --accent-green-hover: #a6ff4d;
   --radius: 0;
+  --projects-gradient: linear-gradient(
+    0deg,
+    #4577ea 0%,
+    rgba(255, 255, 255, 1) 10%,
+    rgba(255, 255, 255, 1) 90%,
+    #4577ea 100%
+  );
 }
 
 html {
@@ -67,49 +73,30 @@ p {
   font-weight: normal;
 }
 
-/* ==========================================================================
-   APP CONTAINER
-   ========================================================================== */
-
-.appContainer {
+.appContainer:not(.mobile-layout) {
   position: relative;
   width: 100%;
-  max-width: 900px;
+  max-width: 1380px;
+  min-height: 100vh;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
-  padding: 16px;
+  justify-content: center;
+  padding: 16px 24px 20px 24px;
+  overflow: visible;
 }
-
-/* ==========================================================================
-   BOTÃO DE RESET
-   ========================================================================== */
-
-.reset-floating-btn {
-  position: fixed !important;
-  top: 16px !important;
-  left: 16px !important;
-  z-index: 999999 !important;
-  width: auto !important;
-}
-
-/* ==========================================================================
-   ESTRUTURA DE CARDS EMPILHADOS E ARRASTÁVEIS
-   ========================================================================== */
 
 .tabs-stack {
   position: relative;
   width: 100%;
-  min-height: 850px;
+  height: 760px;
+  max-height: calc(100vh - 36px);
+  overflow: visible;
 }
 
 .tab-card {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
   cursor: grab;
   user-select: none;
   touch-action: none;
@@ -119,63 +106,154 @@ p {
   cursor: grabbing;
 }
 
-/* Card Sobre */
-
 .tab-1 {
   top: 0;
-  left: -64px;
+  left: 0;
+  width: 58%;
   z-index: 1;
 }
 
-/* Card Projetos */
-
 .tab-2 {
-  top: 484px;
-  left: 64px;
-  padding-bottom: 16px;
+  top: auto;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  width: 58%;
   z-index: 2;
 }
 
-/* ==========================================================================
-   SOBRE
-   ========================================================================== */
+.appContainer:not(.mobile-layout) .tab-2 .card-wrapper {
+  height: min(460px, 58vh);
+}
 
-.sobre {
+.appContainer:not(.mobile-layout) .tab-2 .maincard {
+  min-height: 0;
+}
+
+.appContainer:not(.mobile-layout) .tab-2 .cardcontent {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 14px;
+  background-color: #4577ea !important;
+  background-image: var(--projects-gradient) !important;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-attachment: local;
+}
+
+.appContainer:not(.mobile-layout) .tab-2 .cardcontent::-webkit-scrollbar {
+  width: 10px;
+}
+
+.appContainer:not(.mobile-layout) .tab-2 .cardcontent::-webkit-scrollbar-track {
+  background: var(--aero-sky);
+  border-left: 1px solid #b5d5f0;
+}
+
+.appContainer:not(.mobile-layout) .tab-2 .cardcontent::-webkit-scrollbar-thumb {
+  background: var(--aero-blue);
+  border: 1px solid darkblue;
+}
+
+.appContainer:not(.mobile-layout) .tab-2 .cardcontent::-webkit-scrollbar-thumb:hover {
+  background: #155ba8;
+}
+
+.sobre,
+.msn-sobre {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0;
   background-color: var(--aero-glass);
-  border: var(--project-border);
+  border: none;
   border-radius: 0;
-  box-shadow:
-    0 0 0 1px #ffffff inset,
-    var(--project-shadow);
+  box-shadow: 0 0 0 1px #ffffff inset;
 }
 
-.sobre-topo {
+.sobre-topo,
+.msn-header {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 130px;
-  padding: 12px 16px;
-  background-image: url('https://res.cloudinary.com/mwshocat/image/upload/v1792328040/about-bg.png');
+  gap: 14px;
+  min-height: 112px;
+  padding: 10px 16px 14px;
+  overflow: hidden;
+  background-color: #bfe6ff;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #9ad5ff 0%, #d4eeff 68%, #e8f7ff 100%),
+    url('https://res.cloudinary.com/mwshocat/image/upload/v1792328040/about-bg.png');
   background-repeat: no-repeat;
-  background-position: top;
-  border-bottom: var(--project-border);
+  background-position: center top;
+  background-size: cover;
+  border-bottom: 1px solid #8bc3e8;
 }
 
-.sobre-topo-texto {
+.msn-hill-decor {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -14px;
+  height: 24px;
+  background: linear-gradient(180deg, #9de047 0%, #6ec21e 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 65% 45% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.msn-avatar-frame {
+  position: relative;
+  z-index: 2;
+  padding: 3px;
+  border-radius: 5px;
+}
+
+.sobre-topo-texto,
+.msn-profile-info {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   min-width: 0;
+}
+
+.msn-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.msn-name-row h2 {
+  color: #133963;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.msn-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f6f18;
+}
+
+.msn-profile-info h3 {
+  color: #284b70;
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .image-container {
   position: relative;
-  width: 90px;
-  height: 90px;
+  width: 74px;
+  height: 74px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -183,12 +261,14 @@ p {
 }
 
 .avatar-content {
-  width: 72px;
-  height: 72px;
+  width: 58px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
+  border: 1px solid #000000;
+  border-radius: 3px;
   z-index: 1;
 }
 
@@ -203,74 +283,109 @@ p {
   position: absolute;
   top: 0;
   left: 0;
-  width: 90px !important;
-  height: 90px !important;
+  width: 74px !important;
+  height: 74px !important;
   display: block !important;
   z-index: 10 !important;
   pointer-events: none;
 }
 
-.sobre-base {
+.sobre-base,
+.msn-body {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  min-height: 300px;
+  grid-template-columns: 175px minmax(0, 1fr);
+  min-height: 245px;
 }
 
-/* Coluna de contatos: azul-gelo, como a barra de título */
-
-.sobre-esquerda {
+.sobre-esquerda,
+.msn-contacts {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  background: var(--aero-sky);
-  border-right: var(--project-border);
+  gap: 6px;
+  padding: 10px;
+  background: linear-gradient(180deg, #f5fbff 0%, #e7f4fd 100%);
+  border-right: 1px solid #c2dcf0;
 }
 
 .sobre-esquerda-titulo {
-  padding-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #c8e0f2;
   color: var(--accent-orange);
-  font-size: 16px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.sobre-esquerda a {
+.msn-contact-item a {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 2px 4px;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 3px;
   color: darkblue;
-  font-size: 13px;
-  font-weight: normal;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  border: 1px solid transparent;
 }
 
-.sobre-esquerda a:hover {
-  background: var(--aero-bar);
-  text-decoration: underline;
+.msn-contact-item a:hover {
+  background: linear-gradient(180deg, #e7f5ff 0%, #c8e6fc 100%);
+  border-color: #8cc4eb;
 }
 
-.sobre-esquerda a:focus-visible {
+.msn-contact-item a:focus-visible {
   outline: 2px solid var(--aero-blue);
   outline-offset: 1px;
 }
 
-.sobre-direita {
+.msn-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #144482;
+  background: #ffffff;
+  border: 1px solid #8cb8dc;
+  border-radius: 3px;
+}
+
+.msn-contact-text {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   min-width: 0;
-  padding: 16px;
+}
+
+.msn-contact-text strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #102e63;
+  line-height: 1.2;
+}
+
+.msn-contact-text small {
+  font-size: 10px;
+  color: #4a6885;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sobre-direita,
+.msn-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
   background: var(--aero-glass);
 }
 
-/* Títulos com a mesma linha azul das seções do projeto */
-
 .sobre-titulo {
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   border-bottom: 2px solid var(--aero-blue);
   color: darkblue;
-  font-size: 24px;
+  font-size: 19px;
   font-weight: bold;
 }
 
@@ -282,11 +397,11 @@ p {
 .skills {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .tag-item {
-  padding: 4px 8px;
+  padding: 3px 7px;
   background: #dcefff;
   border: 1px solid #40576b;
   border-radius: 0;
@@ -299,14 +414,76 @@ p {
 .projects-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   width: 100%;
   min-width: 0;
+  background: transparent;
 }
 
-/* ==========================================================================
-   RESPONSIVIDADE PARA CELULARES E TELAS PEQUENAS
-   ========================================================================== */
+.reset-shortcut-btn {
+  position: fixed;
+  top: auto;
+  bottom: 20px;
+  left: 24px;
+  z-index: 20;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 96px;
+  padding: 8px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.reset-shortcut-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(190, 225, 255, 0.22) 50%,
+    rgba(130, 190, 255, 0.32) 100%
+  );
+  border-color: rgba(165, 215, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.reset-shortcut-btn:active {
+  background: linear-gradient(
+    180deg,
+    rgba(120, 180, 245, 0.35) 0%,
+    rgba(170, 215, 255, 0.42) 100%
+  );
+  border-color: rgba(110, 175, 245, 0.9);
+}
+
+.reset-shortcut-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skeuo-icon-svg {
+  display: block;
+}
+
+.reset-shortcut-label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 4px rgba(0, 0, 0, 0.7);
+  word-break: break-word;
+}
 
 @media (max-width: 768px) {
   body {
@@ -318,13 +495,12 @@ p {
   .appContainer {
     width: 100%;
     max-width: 560px;
+    height: auto;
     margin: 0 auto;
-    padding-top: 0;
+    padding: 0;
     gap: 24px;
     align-items: stretch;
   }
-
-  /* Os cards deixam de ficar sobrepostos e arrastáveis */
 
   .tabs-stack {
     position: relative;
@@ -333,6 +509,8 @@ p {
     align-items: center;
     gap: 24px;
     width: 100%;
+    height: auto;
+    max-height: none;
     min-height: 0;
   }
 
@@ -345,13 +523,11 @@ p {
     left: auto !important;
     right: auto !important;
     bottom: auto !important;
-
     display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     height: auto;
-
     transform: none !important;
     cursor: default;
     user-select: auto;
@@ -377,6 +553,15 @@ p {
     background-position: center;
   }
 
+  .msn-avatar-frame {
+    background: #000000;
+    border: 2px solid #000000;
+  }
+
+  .msn-name-row {
+    justify-content: center;
+  }
+
   .sobre-topo-texto {
     width: 100%;
     align-items: center;
@@ -396,8 +581,6 @@ p {
     width: 90px;
     height: 90px;
   }
-
-  /* Contatos passam para cima do conteúdo */
 
   .sobre-base {
     display: flex;
@@ -458,6 +641,11 @@ p {
   .projects-wrapper {
     width: 100%;
     gap: 20px;
+    padding: 14px;
+    background-color: #4577ea;
+    background-image: var(--projects-gradient);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
 
   .projects-wrapper > * {
@@ -469,10 +657,6 @@ p {
     max-width: 100%;
   }
 }
-
-/* ==========================================================================
-   CELULARES ESTREITOS
-   ========================================================================== */
 
 @media (max-width: 380px) {
   body {

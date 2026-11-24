@@ -3,7 +3,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
+  min-width: 280px;
+  min-height: 220px;
   padding: 4px;
   padding-top: 26px;
   background: #245DDA;
@@ -14,24 +17,6 @@
     1px 1px 0 darkblue;
 }
 
-.maincard {
-  display: flex;
-  flex: 1;
-  flex-direction: row;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid darkblue;
-  border-radius: 4px;
-}
-
-.cardcontent {
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-}
-
 .tittle {
   color: #ffffff;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -40,4 +25,79 @@
   margin-top: -16px;
   margin-bottom: 8px;
   text-shadow: 1px 1px 0 darkblue;
+}
+
+.maincard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid darkblue;
+  border-radius: 4px;
+}
+
+/* Barra de endereço integrada no topo interno da janela */
+.address-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 26px;
+  padding: 0 10px;
+  background: var(--aero-sky, #e9f6ff);
+  border-bottom: 1px solid darkblue;
+  flex-shrink: 0;
+}
+
+.address-bar-text {
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  color: #2d4357;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+
+.cardcontent {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Alça de redimensionar estilo Windows no canto inferior direito */
+.resize-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2px;
+}
+
+.resize-handle::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-image:
+    linear-gradient(135deg, transparent 42%, rgba(255, 255, 255, 0.85) 45%, rgba(255, 255, 255, 0.85) 52%, transparent 55%),
+    linear-gradient(135deg, transparent 62%, darkblue 65%, darkblue 72%, transparent 75%),
+    linear-gradient(135deg, transparent 82%, rgba(255, 255, 255, 0.85) 85%, rgba(255, 255, 255, 0.85) 92%, transparent 95%);
+}
+
+.appContainer.mobile-layout .resize-handle {
+  display: none;
 }
