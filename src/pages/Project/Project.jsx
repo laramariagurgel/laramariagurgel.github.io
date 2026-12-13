@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaX } from 'react-icons/fa6';
-import { projectData } from '../../components/project-data.js';
+import { getProjectData } from '../../components/project-data.js';
+import { useLanguage } from '../../context/LanguageContext.jsx';
 import Card from '../../components/Card/Card.jsx';
 import DefButton from '../../components/Def-Button/Def-Button.jsx';
+import IBookFrame from '../../components/IBookFrame/IBookFrame.jsx';
+import T from '../../components/T.jsx';
 
 import './project.css';
 
 export default function Project() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { lang } = useLanguage();
   const [isClosing, setIsClosing] = useState(false);
 
-  const project = projectData.find((p) => p.id === id);
+  const project = getProjectData(lang).find((p) => p.id === id);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -25,15 +29,18 @@ export default function Project() {
     window.setTimeout(() => navigate('/'), 250);
   };
 
+  const closeAriaLabel = lang === 'en' ? 'Close window' : 'Fechar janela';
+  const cardTitle = lang === 'en' ? 'Project' : 'Projeto';
+
   const BackButton = () => (
     <Link
       to="/"
       className="back-button"
-      aria-label="Fechar janela"
+      aria-label={closeAriaLabel}
       onClick={handleGoBack}
       aria-disabled={isClosing}
     >
-      <FaX className="back-icon" /> Fechar
+      <FaX className="back-icon" /> <T>Fechar</T>
     </Link>
   );
 
@@ -49,10 +56,14 @@ export default function Project() {
         <div className={`project-container ${isClosing ? 'closing' : 'opening'}`}>
           <div className="project-top-bar">
             <BackButton />
-            <span className="title">Projeto</span>
+            <span className="title">
+              <T>Projeto</T>
+            </span>
           </div>
           <div className="project-scroll-content">
-            <h2>Projeto não encontrado!</h2>
+            <h2>
+              <T>Projeto não encontrado!</T>
+            </h2>
           </div>
         </div>
       </div>
@@ -73,20 +84,32 @@ export default function Project() {
     project.requisitosFuncionais ||
     project.requisitosNaoFuncionais;
 
+  const previewTitle =
+    lang === 'en'
+      ? `Interactive preview of ${project.title}`
+      : `Preview interativo de ${project.title}`;
+
+  const beforeAfterCaption =
+    lang === 'en'
+      ? 'Before and after the project'
+      : 'Antes e depois do projeto';
+
+  const processAriaLabel =
+    lang === 'en' ? 'Process steps' : 'Etapas do processo';
+
   return (
-    <Card title="Projeto" style={{ borderRadius: '0px' }}>
+    <Card
+      title={cardTitle}
+      style={{ borderRadius: '0px' }}
+      onClose={handleGoBack}
+      closeLabel={closeAriaLabel}
+    >
       <div className="project-wrapper">
         <div
           className={`project-container ${isClosing ? 'closing' : 'opening'} ${
             project.noBorder ? 'no-border' : ''
           }`}
         >
-          <div className="project-top-bar">
-            <BackButton />
-            {project.category && (
-              <span className="project-category-badge">{project.category}</span>
-            )}
-          </div>
 
           <div className="project-scroll-content">
             <header className="project-header">
@@ -98,7 +121,10 @@ export default function Project() {
 
               {project.role && (
                 <p className="project-role">
-                  <strong>Meu papel:</strong> {project.role}
+                  <strong>
+                    <T>Meu papel:</T>
+                  </strong>{' '}
+                  {project.role}
                 </p>
               )}
 
@@ -114,31 +140,41 @@ export default function Project() {
             </header>
 
             {previewUrl && (
-              <div className={`iframe-wrapper ${project.previewFormat === 'mobile' ? 'iframe-wrapper--mobile' : ''}`}>                <iframe
-                  className="project-iframe"
-                  src={previewUrl}
-                  title={`Preview interativo de ${project.title}`}
-                  allowFullScreen
-                />
-              </div>
+              <IBookFrame
+                src={previewUrl}
+                title={previewTitle}
+                mobile={project.previewFormat === 'mobile'}
+              />
             )}
 
             {hasLinks && (
               <section className="project-section">
                 <div className="project-links-group">
                   {project.linkSite && (
-                    <DefButton href={project.linkSite} target="_blank" rel="noopener noreferrer">
-                      Acessar Site
+                    <DefButton
+                      href={project.linkSite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <T>Acessar Site</T>
                     </DefButton>
                   )}
                   {project.linkFigma && (
-                    <DefButton href={project.linkFigma} target="_blank" rel="noopener noreferrer">
-                      Acessar protótipo Figma
+                    <DefButton
+                      href={project.linkFigma}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <T>Acessar protótipo Figma</T>
                     </DefButton>
                   )}
                   {project.linkGithub && (
-                    <DefButton href={project.linkGithub} target="_blank" rel="noopener noreferrer">
-                      Acessar repositório GitHub
+                    <DefButton
+                      href={project.linkGithub}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <T>Acessar repositório GitHub</T>
                     </DefButton>
                   )}
                 </div>
@@ -148,11 +184,15 @@ export default function Project() {
             {/* 1. PROBLEMA */}
             {(project.challenge || project.contexto) && (
               <section className="project-section">
-                <h2>O problema</h2>
+                <h2>
+                  <T>O problema</T>
+                </h2>
                 {project.contexto && <p>{project.contexto}</p>}
                 {project.challenge && (
                   <div className="info-box challenge-box">
-                    <h3>Pergunta do projeto</h3>
+                    <h3>
+                      <T>Pergunta do projeto</T>
+                    </h3>
                     <p>{project.challenge}</p>
                   </div>
                 )}
@@ -162,9 +202,11 @@ export default function Project() {
             {/* 2. PROCESSO */}
             {project.processo?.length > 0 && (
               <section className="project-section">
-                <h2>Como resolvi</h2>
+                <h2>
+                  <T>Como resolvi</T>
+                </h2>
 
-                <ol className="process-steps" aria-label="Etapas do processo">
+                <ol className="process-steps" aria-label={processAriaLabel}>
                   {project.processo.map((step, index) => (
                     <li className="process-step" key={step.titulo}>
                       <span className="process-number" aria-hidden="true">
@@ -180,7 +222,10 @@ export default function Project() {
 
                 {project.overview && (
                   <p className="solution-text">
-                    <strong>A solução:</strong> {project.overview}
+                    <strong>
+                      <T>A solução:</T>
+                    </strong>{' '}
+                    {project.overview}
                   </p>
                 )}
               </section>
@@ -189,7 +234,9 @@ export default function Project() {
             {/* 3. RESULTADOS */}
             {resultados && (
               <section className="project-section">
-                <h2>Resultados</h2>
+                <h2>
+                  <T>Resultados</T>
+                </h2>
 
                 {resultados.metricas?.length > 0 && (
                   <ul className="metrics-grid">
@@ -206,12 +253,18 @@ export default function Project() {
                 {resultados.antesDepois?.length > 0 && (
                   <div className="compare-wrapper">
                     <table className="compare-table">
-                      <caption className="sr-only">Antes e depois do projeto</caption>
+                      <caption className="sr-only">{beforeAfterCaption}</caption>
                       <thead>
                         <tr>
-                          <th scope="col">Antes</th>
-                          <th scope="col">Depois</th>
-                          <th scope="col">Por que importa</th>
+                          <th scope="col">
+                            <T>Antes</T>
+                          </th>
+                          <th scope="col">
+                            <T>Depois</T>
+                          </th>
+                          <th scope="col">
+                            <T>Por que importa</T>
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -229,7 +282,9 @@ export default function Project() {
 
                 {resultados.entregues?.length > 0 && (
                   <div className="info-box">
-                    <h3>O que foi entregue</h3>
+                    <h3>
+                      <T>O que foi entregue</T>
+                    </h3>
                     <ul>
                       {resultados.entregues.map((item) => (
                         <li key={item}>{item}</li>
@@ -243,7 +298,9 @@ export default function Project() {
             {/* APRENDIZADOS: como eu penso */}
             {project.aprendizados?.length > 0 && (
               <section className="project-section">
-                <h2>O que levei do projeto</h2>
+                <h2>
+                  <T>O que levei do projeto</T>
+                </h2>
                 <div className="grid-2col">
                   {project.aprendizados.map((item) => (
                     <div className="info-box" key={item.titulo}>
@@ -258,18 +315,24 @@ export default function Project() {
             {/* DETALHES TÉCNICOS: recolhidos para não competir com a história */}
             {hasDetails && (
               <details className="project-details">
-                <summary>Detalhes técnicos: objetivo, usuários e requisitos</summary>
+                <summary>
+                  <T>Detalhes técnicos: objetivo, usuários e requisitos</T>
+                </summary>
 
                 {project.objetivo && (
                   <section className="project-section">
-                    <h2>Objetivo</h2>
+                    <h2>
+                      <T>Objetivo</T>
+                    </h2>
                     <p>{project.objetivo}</p>
                   </section>
                 )}
 
                 {project.usuarios?.length > 0 && (
                   <section className="project-section">
-                    <h2>Usuários do sistema</h2>
+                    <h2>
+                      <T>Usuários do sistema</T>
+                    </h2>
                     <div className="grid-2col">
                       {project.usuarios.map((user) => (
                         <div className="info-box" key={user.nome}>
@@ -283,11 +346,15 @@ export default function Project() {
 
                 {(project.requisitosFuncionais || project.requisitosNaoFuncionais) && (
                   <section className="project-section">
-                    <h2>Requisitos do sistema</h2>
+                    <h2>
+                      <T>Requisitos do sistema</T>
+                    </h2>
                     <div className="grid-2col">
                       {project.requisitosFuncionais && (
                         <div className="info-box">
-                          <h3>Requisitos funcionais</h3>
+                          <h3>
+                            <T>Requisitos funcionais</T>
+                          </h3>
                           <ul>
                             {project.requisitosFuncionais.map((req) => (
                               <li key={req}>{req}</li>
@@ -297,7 +364,9 @@ export default function Project() {
                       )}
                       {project.requisitosNaoFuncionais && (
                         <div className="info-box">
-                          <h3>Requisitos não funcionais</h3>
+                          <h3>
+                            <T>Requisitos não funcionais</T>
+                          </h3>
                           <ul>
                             {project.requisitosNaoFuncionais.map((req) => (
                               <li key={req}>{req}</li>
@@ -315,13 +384,20 @@ export default function Project() {
               <footer>
                 {project.equipe && (
                   <p>
-                    <strong>Equipe:</strong>{' '}
-                    {Array.isArray(project.equipe) ? project.equipe.join(', ') : project.equipe}
+                    <strong>
+                      <T>Equipe:</T>
+                    </strong>{' '}
+                    {Array.isArray(project.equipe)
+                      ? project.equipe.join(', ')
+                      : project.equipe}
                   </p>
                 )}
                 {project.autor && (
                   <p>
-                    <strong>Autor:</strong> {project.autor}
+                    <strong>
+                      <T>Autor:</T>
+                    </strong>{' '}
+                    {project.autor}
                   </p>
                 )}
               </footer>

@@ -19,7 +19,7 @@ export const projectData = [
 
     // 1. PROBLEMA
     challenge: 'Como centralizar os serviços da Stellaris em um único ambiente que transmita confiança a patrocinadores sem perder o tom vibrante que o público jovem espera?',
-    contexto: 'A Stellaris já tinha público engajado nos eventos, mas seus serviços, vendas e contatos de parceria estavam espalhados, sem um canal oficial. Para patrocinadores, isso passava pouca credibilidade; para o público, tornava a compra de ingressos menos direta. Essa lacuna entre a energia da marca e a sua imagem profissional era o que o projeto precisava fechar.', // TODO: confirmar/ajustar com o contexto real do cliente
+    contexto: 'A Stellaris já tinha público engajado nos eventos, mas seus serviços, vendas e contatos de parceria estavam espalhados, sem um canal oficial. Para patrocinadores, isso passava pouca credibilidade; para o público, tornava a compra de ingressos menos direta. Essa lacuna entre a energia da marca e a sua imagem profissional era o que o projeto precisava fechar.',
 
     // 2. PROCESSO
     processo: [
@@ -45,7 +45,7 @@ export const projectData = [
     // 3. RESULTADOS
     resultados: {
       metricas: [
-        { valor: '55%', rotulo: 'meta de aumento na confiabilidade do público', nota: 'Meta definida no projeto' }, // TODO: se tiver medição real, troque por resultado
+        { valor: '55%', rotulo: 'meta de aumento na confiabilidade do público', nota: 'Meta definida no projeto' },
         { valor: '3', rotulo: 'perfis de usuário atendidos em uma só plataforma' }
       ],
       antesDepois: [
@@ -73,7 +73,6 @@ export const projectData = [
       { titulo: 'Trabalho em Equipe', descricao: 'A colaboração multidisciplinar gerou um resultado superior à soma das partes.' }
     ],
 
-    // Detalhes técnicos (ficam recolhidos no fim da página)
     objetivo: 'Criar uma plataforma web para a Stellaris centralizar apresentação, vendas e parcerias, aumentando a confiança do público e o número de contatos e parcerias para os próximos eventos.',
     usuarios: [
       { nome: 'Cliente / Público', descricao: 'Navegar pela agenda de eventos, comprar ingressos, adquirir produtos e avaliar experiências.' },
@@ -110,7 +109,7 @@ export const projectData = [
 
     challenge: 'Como criar um ambiente seguro em que consumidoras de maquiagem encontrem avaliações genuínas antes de comprar, reduzindo a frustração com produtos que não atendem às expectativas?',
     contexto: 'Quem compra maquiagem online costuma desconfiar das avaliações: boa parte delas é promocional. Nas entrevistas, apenas 13,3% dos participantes acharam fácil encontrar avaliações confiáveis. Ao mesmo tempo, 86,7% preferiam a opinião de usuários comuns. Existia demanda por um espaço de confiança, mas nenhum lugar que a atendesse.',
-    
+
     previewFormat: 'mobile',
 
     processo: [
@@ -154,7 +153,6 @@ export const projectData = [
           importa: 'A equipe construiu primeiro o que mais resolvia a dor das usuárias.'
         }
       ],
-      // TODO: se o app já foi testado com usuárias, adicione aqui números reais (ex.: taxa de conclusão de tarefas, feedback do teste)
       entregues: [
         'Validação do problema com usuárias reais',
         'MVP Prioritizer Canvas com priorização baseada em dados',
@@ -296,3 +294,295 @@ export const projectData = [
     autor: 'Lara Maria Gurgel Medeiros'
   }
 ];
+
+export const projectDataEn = [
+  {
+    id: 'stellaris-site',
+    title: 'Stellaris: Connecting Producers, Audience, and Partners in a Digital Platform',
+    category: 'Product Design & Web Development',
+    resume: 'Digital platform for Stellaris, an events company focused on young and college audiences in Quixadá-CE.',
+    role: 'Product Designer, Product Owner (PO), UX/UI Designer, Developer',
+    tags: ['Figma', 'React', 'TypeScript', 'Node.js', 'Firebase', 'Prototyping', 'UX/UI', 'User Research', 'Design Thinking', 'HTML/CSS', 'Git/GitHub', 'Software Requirements'],
+    cover: 'https://mir-s3-cdn-cf.behance.net/projects/original/00f124241737957.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png',
+    linkSite: 'https://stellaris-site.vercel.app/',
+    linkFigma: 'https://www.figma.com/proto/tHIApdVMWrhwuxbF88sDtY/prototipo---P3?node-id=2-2&p=f&t=POsnLGTljACAMi7s-1&scaling=min-zoom&content-scaling=fixed&page-id=0%253A1&starting-point-node-id=2%253A2',
+    linkGithub: 'https://github.com/bbeamedeiros/StellarisSite',
+
+    challenge: 'How can we centralize Stellaris services in a single place that builds sponsor trust without losing the vibrant energy young audiences expect?',
+    contexto: 'Stellaris already had an engaged event crowd, but its services, ticket sales, and partnership contacts were scattered without an official hub. For sponsors, that hurt credibility; for attendees, buying tickets felt less direct. Closing the gap between the brand’s energy and a professional presence was the core challenge.',
+
+    processo: [
+      {
+        titulo: 'Understand who uses it',
+        descricao: 'Audience research and mapping of three profiles: attendee/customer, partner company, and the Stellaris team. Each had different goals, so the platform needed to serve all three.'
+      },
+      {
+        titulo: 'Prioritize simplicity',
+        descricao: 'Instead of building a full custom checkout from scratch, I used WhatsApp for tickets and Google Forms for partnerships and orders. This delivered fast value without unnecessary technical complexity.'
+      },
+      {
+        titulo: 'Build the identity',
+        descricao: 'I created a consistent design system in Figma, balancing the brand’s youthful voice with the polish sponsors expect.'
+      },
+      {
+        titulo: 'Validate and build',
+        descricao: 'I prototyped, validated with stakeholders, and implemented in React, TypeScript, and Firebase, refining screens after each feedback round.'
+      }
+    ],
+    overview: 'A web platform bringing together service showcase, ticket sales, partner outreach, and past event history in one place, with a visual identity aligned to the brand’s youthful tone.',
+
+    resultados: {
+      metricas: [
+        { valor: '55%', rotulo: 'target increase in audience trust', nota: 'Target defined in the project' },
+        { valor: '3', rotulo: 'user profiles served on a single platform' }
+      ],
+      antesDepois: [
+        {
+          antes: 'Services and contacts scattered with no official channel',
+          depois: 'One site centralizing events, tickets, products, and partnerships',
+          importa: 'Sponsors and audiences find everything in one place, reinforcing brand credibility.'
+        },
+        {
+          antes: 'Informal ticket purchases and production outreach',
+          depois: 'Direct WhatsApp flow and dedicated form',
+          importa: 'Fewer steps to buy and easier sponsorship inquiries for partner companies.'
+        }
+      ],
+      entregues: [
+        'Official brand hub with an institutional section',
+        'Digital showcase of past and upcoming events',
+        'Post-event feedback module'
+      ]
+    },
+    aprendizados: [
+      { titulo: 'Continuous Validation', descricao: 'Essential to align expectations between stakeholders and the engineering team.' },
+      { titulo: 'Efficient Simplicity', descricao: 'WhatsApp and Google Forms delivered fast value without over-engineering.' },
+      { titulo: 'Consistent Design System', descricao: 'Conveyed professionalism and credibility to sponsors.' },
+      { titulo: 'Teamwork', descricao: 'Cross-functional collaboration produced a stronger outcome than working in silos.' }
+    ],
+
+    objetivo: 'Create a web platform for Stellaris to centralize presentation, sales, and partnerships, increasing audience trust and partner inquiries for upcoming events.',
+    usuarios: [
+      { nome: 'Customer / Audience', descricao: 'Browse the event schedule, buy tickets, order products, and rate experiences.' },
+      { nome: 'Partner Company', descricao: 'Learn about the brand, evaluate event reach, and submit sponsorship proposals.' },
+      { nome: 'Stellaris Team', descricao: 'Manage the catalog of events, products, partners, and satisfaction metrics.' }
+    ],
+    requisitosFuncionais: [
+      'Redirects to partnership forms (Google Forms)',
+      'WhatsApp integration for direct ticket purchases',
+      'Product checkout and order flow via dedicated form',
+      'Post-event feedback and rating module',
+      'Showcase of past events and upcoming releases',
+      'Institutional section with brand story, team, and contact info'
+    ],
+    requisitosNaoFuncionais: [
+      'Friendly, intuitive, and accessible interface',
+      'Minimum system availability of 95%',
+      'LGPD compliance when handling contact data'
+    ],
+    equipe: ['Ana Beatriz Benevinuto', 'Lara Maria Gurgel', 'Natan Henrique', 'Yasmin Maiara'],
+    autor: 'Lara Maria Gurgel Medeiros'
+  },
+
+  {
+    id: 'prevela-app',
+    title: 'Prevela: Authentic Review Community for Makeup Products',
+    category: 'Product Design & Mobile App',
+    resume: 'Mobile app to browse and publish real makeup reviews before buying.',
+    role: 'Product Designer, Product Owner (PO), UX Researcher, UX/UI Designer',
+    tags: ['Figma', 'React Native', 'Firebase', 'Cloudinary', 'UX Research', 'User Interviews', 'Design Thinking', 'MVP Prioritizer Canvas', 'Growth Hacking', 'Prototyping', 'UX/UI', 'Software Requirements'],
+    cover: 'https://res.cloudinary.com/mwshocat/image/upload/v1786994857/iMac.png',
+    linkFigma: 'https://www.figma.com/proto/MykbE5wBL0WbUEoxNUk8mh/PREVELA?node-id=88-73&p=f&t=JZTscnihcE9HaNUI-1&scaling=scale-down&content-scaling=fixed&page-id=56%3A26&starting-point-node-id=88%3A73&show-proto-sidebar=1',
+    linkGithub: 'https://github.com/laralara1116/prevela-reactnative-expo',
+
+    challenge: 'How can we create a safe space where makeup shoppers find genuine reviews before buying, reducing frustration with products that miss expectations?',
+    contexto: 'Online makeup shoppers often distrust reviews because so many feel promotional. In our interviews, only 13.3% of participants found it easy to spot trustworthy reviews, while 86.7% preferred feedback from everyday users. There was clear demand for a trustworthy space, but no product meeting that need.',
+
+    previewFormat: 'mobile',
+
+    processo: [
+      {
+        titulo: 'Validate the problem',
+        descricao: 'I interviewed real shoppers to confirm that review skepticism was a genuine pain point. The interview data backed it up.'
+      },
+      {
+        titulo: 'Prioritize the MVP',
+        descricao: 'I used the MVP Prioritizer Canvas to separate core features (search, reviews, lists) from later ones, weighing feasibility against perceived impact.'
+      },
+      {
+        titulo: 'Map the user flows',
+        descricao: 'I structured sign-up, search, review posting, and product lists with a friendly, casual tone and at most three clicks to any main feature.'
+      },
+      {
+        titulo: 'Plan growth',
+        descricao: 'I put together a Growth Hacking strategy across acquisition, activation, retention, revenue, and referral to support long-term engagement early on.'
+      },
+      {
+        titulo: 'Iterate in sprints',
+        descricao: 'I organized development into sprints with ongoing user validation.'
+      }
+    ],
+    overview: 'A collaborative, anonymous makeup review app for the Brazilian market where everyday shoppers publish and browse real usage experiences.',
+
+    resultados: {
+      metricas: [
+        { valor: '13.3%', rotulo: 'found it easy to find trustworthy reviews', nota: 'User research (problem)' },
+        { valor: '86.7%', rotulo: 'prefer reviews from everyday users', nota: 'User research (product direction)' }
+      ],
+      antesDepois: [
+        {
+          antes: 'Reviews mixed with promotional content',
+          depois: 'Anonymous, transparent review community',
+          importa: 'Trust becomes the core product differentiator rather than an afterthought.'
+        },
+        {
+          antes: 'Features picked by intuition',
+          depois: 'MVP prioritized using interview findings',
+          importa: 'The team built what solved shoppers’ biggest pain points first.'
+        }
+      ],
+      entregues: [
+        'Problem validation with real shoppers',
+        'Data-informed MVP Prioritizer Canvas',
+        'Sign-up, search, review, and list flows',
+        'End-to-end Growth Hacking strategy',
+        'Sprint development roadmap'
+      ]
+    },
+    aprendizados: [
+      { titulo: 'Research-Driven Decisions', descricao: 'Interview findings guided how we prioritized MVP features.' },
+      { titulo: 'Trust as a Differentiator', descricao: 'Preference for everyday users reinforced transparency and authenticity as core pillars.' },
+      { titulo: 'Data-Informed Prioritization', descricao: 'The Canvas helped separate must-have features from secondary ones.' },
+      { titulo: 'Growth Hacking for Communities', descricao: 'Thinking through the full funnel early helped shape a retention-focused product.' }
+    ],
+
+    objetivo: 'Build a collaborative, anonymous, and transparent mobile review platform for makeup to support more informed buying decisions.',
+    usuarios: [
+      { nome: 'Makeup Shopper', descricao: 'Women aged 18–24, active on social media, looking for reliable reviews before buying.' },
+      { nome: 'Reviewer', descricao: 'Shoppers who already own a product and want to share real usage feedback.' }
+    ],
+    requisitosFuncionais: [
+      '[RF001] Intuitive, fast search tool to find products quickly',
+      '[RF002] Accessible wishlist to save products of interest',
+      '[RF003] Categorize profile products as favorites, recommended, or not recommended',
+      '[RF004] Add products to profile under user-created categories',
+      '[RF005] Highlight key product details prominently inside reviews'
+    ],
+    requisitosNaoFuncionais: [
+      '[RNF001] Simple, smooth, inviting UI with casual and friendly copy',
+      '[RNF002] Consistent design patterns aligned with UX/UI best practices',
+      '[RNF003] Encryption for user passwords',
+      '[RNF004] Page and list load times under 3 seconds',
+      '[RNF005] At most three clicks to reach any core feature',
+      '[RNF006] Transparency and safety across product reviews'
+    ],
+    equipe: ['Lara Maria Gurgel Medeiros', 'Yasmin Maiara Almeida'],
+    autor: 'Lara Maria Gurgel Medeiros'
+  },
+
+  {
+    id: 'portal-de-servicos-ufc',
+    title: 'Federal University of Ceará Service Portal: Simplifying Navigation and Ombudsman Service Management',
+    category: 'Product Design & Web Development & AI',
+    resume: 'Web portal replacing UFC’s PDF Service Charter with simple, accessible digital search.',
+    role: 'Product Designer, Product Owner (PO), UX Researcher, UX/UI Designer, Intern',
+    tags: ['Figma', 'UX Research', 'User Interviews', 'Double Diamond', 'MVP Prioritizer Canvas', 'Prototyping', 'UX/UI', 'React', 'TypeScript', 'Tailwind CSS', 'Accessibility (WCAG/VLibras)', 'AI', 'Card Sorting', 'Agile Methodologies', 'Software Requirements'],
+    cover: 'https://res.cloudinary.com/mwshocat/image/upload/v1786993129/MacBook_Air_-_1.jpg',
+    linkSite: 'https://portal-de-servicos-ufc.figma.site',
+
+    challenge: 'How can we turn UFC’s static 448-page PDF Service Charter into an accessible, intuitive portal with decentralized department management?',
+    contexto: 'Students, staff, and citizens needed to find procedures, documents, and deadlines inside a massive PDF that was hard to search. At the same time, keeping content up to date relied on the Ombudsman office, creating a bottleneck. There were two sides to the problem: people searching for services and teams maintaining them.',
+
+    processo: [
+      {
+        titulo: 'Analyze the current format',
+        descricao: 'Reviewing the PDF charter showed that manual scanning through dense pages was impractical, leading to category navigation and quick search.'
+      },
+      {
+        titulo: 'Structure the information',
+        descricao: 'Using Card Sorting and interviews, I organized services into 14 categories and 4 audiences: staff, students, external citizens, and institutions.'
+      },
+      {
+        titulo: 'Solve content updates',
+        descricao: 'I designed a workflow where each department adds and edits its services while the Ombudsman reviews and approves—decentralizing updates with moderation.'
+      },
+      {
+        titulo: 'Design for everyone',
+        descricao: 'I included high contrast, font scaling, keyboard navigation, and VLibras support from the prototype stage following WCAG guidelines.'
+      },
+      {
+        titulo: 'Prototype and build',
+        descricao: 'I validated the prototype in Figma and built the front-end with React, TypeScript, and Tailwind, delivering a Software Requirements Specification (ERS v1.0) to the Ombudsman.'
+      }
+    ],
+    overview: 'A web system allowing the academic community and general public to browse services by audience and category, with an admin panel so departments keep information current.',
+
+    resultados: {
+      metricas: [
+        { valor: '448 → 1', rotulo: 'from a 448-page PDF to digital search' },
+        { valor: '96%', rotulo: 'less complexity when searching for services' },
+        { valor: '14 + 4', rotulo: 'categories and audiences to browse' }
+      ],
+      antesDepois: [
+        {
+          antes: 'Searching a 448-page PDF',
+          depois: 'Search by keyword, department, category, and audience',
+          importa: 'Users reach the right service without reading the whole document.'
+        },
+        {
+          antes: 'Updates centralized in the Ombudsman office',
+          depois: 'Each department edits its content with Ombudsman approval',
+          importa: 'Information stays current without overloading the central team.'
+        },
+        {
+          antes: 'No accessibility features in the PDF format',
+          depois: 'VLibras, high contrast, and keyboard navigation',
+          importa: 'Public services become accessible to more people.'
+        }
+      ],
+      entregues: [
+        'Full restructuring of the Service Charter',
+        'Software Requirements Specification (ERS v1.0)',
+        'Interactive Figma prototype and React front-end',
+        'Department review and approval workflow',
+        'Built-in digital accessibility features'
+      ]
+    },
+    aprendizados: [
+      { titulo: 'Research-Driven Decisions', descricao: 'Understanding why the old format fell short shaped the navigation structure.' },
+      { titulo: 'Moderated Decentralization', descricao: 'Letting each unit manage its data with Ombudsman approval solved the update bottleneck.' },
+      { titulo: 'Inclusive Design & Accessibility', descricao: 'Planning shortcuts, high contrast, and Libras from the start makes public services more universal.' }
+    ],
+
+    objetivo: 'Centralize information, standardize service presentation, and make it easier for the university community and public to access UFC services.',
+    usuarios: [
+      { nome: 'Academic Community (Students & Staff)', descricao: 'Look up procedures, documents, and deadlines for internal services quickly.' },
+      { nome: 'General Public & External Users', descricao: 'Citizens and institutions seeking support, institutional info, or university services.' },
+      { nome: 'Unit / Department Manager', descricao: 'Staff member who registers, updates, and manages their unit’s Service Charter.' },
+      { nome: 'Administrator (General Ombudsman)', descricao: 'Central team that reviews and approves changes, manages users, maintains the FAQ, and exports reports.' }
+    ],
+    requisitosFuncionais: [
+      '[RF001] Intuitive, fast search by keyword, department, and audience',
+      '[RF002] Services organized across 14 categories and 4 audiences (Staff, Students, External Citizens, Institutions)',
+      '[RF003] Service detail view with requirements, documents, steps, deadlines, fees, and locations',
+      '[RF004] Manager panel to request adding/editing unit services',
+      '[RF005] Admin panel with review/approval flow and role-based access control (RBAC)',
+      '[RF006] Service rating and general portal feedback module',
+      '[RF007] Export Service Charter and reports to PDF and CSV'
+    ],
+    requisitosNaoFuncionais: [
+      '[RNF001] Responsive interface for desktop, tablet, and mobile',
+      '[RNF002] WCAG compliance, high contrast, font adjustment, and VLibras support',
+      '[RNF003] UFC institutional visual identity (Blue #004494 and Orange #F28705)',
+      '[RNF004] Admin areas restricted to institutional email accounts (@ufc.br)',
+      '[RNF005] SPA architecture with React 18, TypeScript, Tailwind CSS, and Vite',
+      '[RNF006] Traceability and audit trail for changes submitted by managers'
+    ],
+    equipe: ['NPI 03'],
+    autor: 'Lara Maria Gurgel Medeiros'
+  }
+];
+
+export function getProjectData(lang = 'pt') {
+  return lang === 'en' ? projectDataEn : projectData;
+}

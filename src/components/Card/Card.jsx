@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { FaX } from 'react-icons/fa6';
 import './card.css';
 
 function formatCardUrl(title = '') {
@@ -13,10 +14,11 @@ function formatCardUrl(title = '') {
   return `http://www.${slug}.com/`;
 }
 
-export default function Card({ title, children }) {
+export default function Card({ title, children, onClose, closeLabel = 'Fechar janela' }) {
   const addressUrl = formatCardUrl(title);
   const wrapperRef = useRef(null);
   const [size, setSize] = useState({ width: null, height: null });
+  const [isResizing, setIsResizing] = useState(false);
 
   const handleResizeStart = (event) => {
     if (event.button !== 0 || !wrapperRef.current) return;
@@ -33,6 +35,9 @@ export default function Card({ title, children }) {
     const minHeight = 230;
     const maxWidth = window.innerWidth - rect.left - 12;
     const maxHeight = window.innerHeight - rect.top - 12;
+
+    // Enquanto arrasta, iframes (ex.: tela do notebook) não capturam o ponteiro
+    setIsResizing(true);
 
     const onPointerMove = (moveEvent) => {
       const nextWidth = Math.min(
@@ -51,6 +56,7 @@ export default function Card({ title, children }) {
     };
 
     const onPointerUp = () => {
+      setIsResizing(false);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
     };
@@ -67,10 +73,22 @@ export default function Card({ title, children }) {
   return (
     <div
       ref={wrapperRef}
-      className="card-wrapper"
+      className={`card-wrapper ${isResizing ? 'is-resizing' : ''}`}
       style={wrapperStyle}
     >
       <span className="tittle">{title}</span>
+
+      {onClose && (
+        <button
+          type="button"
+          className="card-close"
+          onClick={onClose}
+          aria-label={closeLabel}
+          title={closeLabel}
+        >
+          <FaX aria-hidden="true" />
+        </button>
+      )}
 
       <div className="maincard">
         <div className="address-bar" aria-label={`Endereço de ${title}`}>

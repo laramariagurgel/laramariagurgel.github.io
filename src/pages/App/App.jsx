@@ -7,6 +7,8 @@ import Card from '../../components/Card/Card.jsx';
 import IconGallery from '../../components/Icon-Image-Data.jsx';
 import Divider from '../../components/Divider/Divider.jsx';
 import ProjectCard from '../../components/Project-Card/Project-Card.jsx';
+import T from '../../components/T.jsx';
+import { useLanguage, useTranslatedText } from '../../context/LanguageContext.jsx';
 import { projectData } from '../../components/project-data.js';
 import tituloImg from '../../assets/titulo.png';
 
@@ -67,6 +69,59 @@ const contacts = [
     sublabel: 'laramariagurgel'
   }
 ];
+
+function FlagBrazil() {
+  return (
+    <svg
+      width="20"
+      height="14"
+      viewBox="0 0 24 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="flag-svg"
+      aria-hidden="true"
+    >
+      <rect width="24" height="16" rx="2" fill="#009B3A" />
+      <polygon points="12,2.2 21.4,8 12,13.8 2.6,8" fill="#FFDF00" />
+      <circle cx="12" cy="8" r="3.4" fill="#002776" />
+      <path
+        d="M8.8 7.4C10.8 6.8 13.2 7.1 15.2 8.3"
+        stroke="#FFFFFF"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function FlagUS() {
+  return (
+    <svg
+      width="20"
+      height="14"
+      viewBox="0 0 24 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="flag-svg"
+      aria-hidden="true"
+    >
+      <rect width="24" height="16" rx="2" fill="#FFFFFF" />
+      <rect y="0" width="24" height="2.28" fill="#B22234" />
+      <rect y="4.57" width="24" height="2.28" fill="#B22234" />
+      <rect y="9.14" width="24" height="2.28" fill="#B22234" />
+      <rect y="13.71" width="24" height="2.29" fill="#B22234" />
+      <rect width="10.5" height="9.14" fill="#3C3B6E" />
+      <circle cx="2.6" cy="2.3" r="0.85" fill="#FFFFFF" />
+      <circle cx="5.25" cy="2.3" r="0.85" fill="#FFFFFF" />
+      <circle cx="7.9" cy="2.3" r="0.85" fill="#FFFFFF" />
+      <circle cx="3.9" cy="4.6" r="0.85" fill="#FFFFFF" />
+      <circle cx="6.55" cy="4.6" r="0.85" fill="#FFFFFF" />
+      <circle cx="2.6" cy="6.9" r="0.85" fill="#FFFFFF" />
+      <circle cx="5.25" cy="6.9" r="0.85" fill="#FFFFFF" />
+      <circle cx="7.9" cy="6.9" r="0.85" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 function WindowsResetIcon() {
   return (
@@ -173,6 +228,12 @@ const keepInsideViewport = (element, x, y, viewportBounds) => {
 };
 
 export default function App() {
+  const { lang, setLang } = useLanguage();
+  const { text: sobreTitle } = useTranslatedText('Sobre');
+  const { text: projetosTitle } = useTranslatedText('Projetos');
+  const { text: frameAlt } = useTranslatedText('Moldura da foto');
+  const { text: resetLabel } = useTranslatedText('Resetar posições');
+
   const [resetKey, setResetKey] = useState(0);
   const [topCard, setTopCard] = useState('projetos');
 
@@ -239,17 +300,43 @@ export default function App() {
 
   return (
     <>
+      <div className="lang-buttons-dock" role="group" aria-label="Idioma / Language">
+        <button
+          type="button"
+          onClick={() => setLang('pt')}
+          aria-pressed={lang === 'pt'}
+          className={`skeuo-lang-btn ${lang === 'pt' ? 'is-active' : ''}`}
+          title="Português (PT-BR)"
+        >
+          <FlagBrazil />
+          <span>PT-BR</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setLang('en')}
+          aria-pressed={lang === 'en'}
+          className={`skeuo-lang-btn ${lang === 'en' ? 'is-active' : ''}`}
+          title="English (EN)"
+        >
+          <FlagUS />
+          <span>EN</span>
+        </button>
+      </div>
+
       {!isMobile && (
         <button
           type="button"
           onClick={handleReset}
           className="reset-shortcut-btn"
-          title="Resetar posições"
+          title={resetLabel}
         >
           <span className="reset-shortcut-icon">
             <WindowsResetIcon />
           </span>
-          <span className="reset-shortcut-label">Resetar posições</span>
+          <span className="reset-shortcut-label">
+            <T>Resetar posições</T>
+          </span>
         </button>
       )}
 
@@ -260,7 +347,7 @@ export default function App() {
             {...dragProps('sobre', sobreRef, sobreX, sobreY, sobreControls)}
             className="tab-card tab-1"
           >
-            <Card title="Sobre">
+            <Card title={sobreTitle}>
               <section className="sobre msn-sobre">
                 <header className="sobre-topo msn-header">
                   <div className="msn-avatar-frame">
@@ -272,7 +359,7 @@ export default function App() {
                       <img
                         className="frame-overlay"
                         src="https://res.cloudinary.com/mwshocat/image/upload/v1790622663/frame.png"
-                        alt="Moldura da foto"
+                        alt={frameAlt}
                       />
                     </div>
                   </div>
@@ -280,12 +367,16 @@ export default function App() {
                   <div className="sobre-topo-texto msn-profile-info">
                     <div className="msn-name-row">
                       <h2>Lara Maria</h2>
-                      <span className="msn-status">(Online)</span>
+                      <span className="msn-status">
+                        (<T>Online</T>)
+                      </span>
                     </div>
 
                     <h3>
-                      Design Digital | Product Designer | UX/UI Designer | UX
-                      Researcher | Front-end
+                      <T>
+                        Design Digital | Product Designer | UX/UI Designer | UX
+                        Researcher | Front-end
+                      </T>
                     </h3>
                   </div>
 
@@ -294,7 +385,9 @@ export default function App() {
 
                 <div className="sobre-base msn-body">
                   <nav className="sobre-esquerda msn-contacts" aria-label="Links de contato">
-                    <h2 className="sobre-esquerda-titulo">Outros links</h2>
+                    <h2 className="sobre-esquerda-titulo">
+                      <T>Outros links</T>
+                    </h2>
 
                     {contacts.map((contact, index) => {
                       const isExternal = contact.href.startsWith('http');
@@ -308,7 +401,9 @@ export default function App() {
                           >
                             <span className="msn-contact-icon">{contact.icon}</span>
                             <span className="msn-contact-text">
-                              <strong>{contact.label}</strong>
+                              <strong>
+                                <T>{contact.label}</T>
+                              </strong>
                               <small>{contact.sublabel}</small>
                             </span>
                           </a>
@@ -320,25 +415,29 @@ export default function App() {
                   </nav>
 
                   <section className="sobre-direita msn-content">
-                    <h2 className="sobre-titulo">Sobre mim</h2>
+                    <h2 className="sobre-titulo">
+                      <T>Sobre mim</T>
+                    </h2>
 
                     <p>
-                      Sou designer de produtos com 2 anos de experiência em
-                      pesquisa UX e design de produtos digitais. Trabalhei em
-                      discovery, entrevistas, arquitetura da informação e
-                      prototipação no Figma. Busco oportunidades como product
-                      designer, UX/UI designer ou UX researcher. Gosto de
-                      assistir séries e aprender novos idiomas.
+                      <T>
+                        Sou designer de produtos com 2 anos de experiência em
+                        pesquisa UX e design de produtos digitais. Trabalhei em
+                        discovery, entrevistas, arquitetura da informação e
+                        prototipação no Figma. Busco oportunidades como product
+                        designer, UX/UI designer ou UX researcher. Gosto de
+                        assistir séries e aprender novos idiomas.
+                      </T>
                     </p>
 
                     <h2 className="sobre-titulo sobre-titulo-destaque">
-                      Sou boa nisso!
+                      <T>Sou boa nisso!</T>
                     </h2>
 
                     <div className="skills">
                       {allSkills.map((skill) => (
                         <span className="tag-item" key={skill}>
-                          {skill}
+                          <T>{skill}</T>
                         </span>
                       ))}
                     </div>
@@ -359,12 +458,12 @@ export default function App() {
             )}
             className="tab-card tab-2"
           >
-            <Card title="Projetos">
+            <Card title={projetosTitle}>
               <section className="projects-wrapper y2k-projects-stage">
                 <header className="projects-header">
                   <img
                     src={tituloImg}
-                    alt="Projetos"
+                    alt={projetosTitle}
                     className="projects-title-img"
                   />
                 </header>

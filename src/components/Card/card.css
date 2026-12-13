@@ -17,6 +17,40 @@
     1px 1px 0 darkblue;
 }
 
+/* Durante o redimensionamento, iframes não roubam o ponteiro */
+.card-wrapper.is-resizing iframe {
+  pointer-events: none;
+}
+
+/* Botão X na barra de título */
+.card-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 10px;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(180deg, #e9876a 0%, #d2431f 55%, #b02f10 100%);
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  box-shadow: 1px 1px 0 darkblue;
+}
+
+.card-close:hover {
+  filter: brightness(1.12);
+}
+
+.card-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
 .tittle {
   color: #ffffff;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
